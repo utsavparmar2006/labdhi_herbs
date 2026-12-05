@@ -47,7 +47,7 @@ interface UserData {
   name: string;
   email: string;
   phone?: string;
-  role: 'user' | 'admin';
+  role: 'user' | 'admin' | 'order_manager';
   status: 'active' | 'inactive';
   isOnline?: boolean;
   lastLoginAt?: string;
@@ -243,7 +243,7 @@ export default function AdminUsersClient() {
     email: string;
     phone: string;
     password: string;
-    role: 'user' | 'admin';
+    role: 'user' | 'admin' | 'order_manager';
     status: 'active' | 'inactive';
   }) => {
     const token = getAuthToken();
@@ -271,7 +271,7 @@ export default function AdminUsersClient() {
     name: string;
     email: string;
     phone: string;
-    role: 'user' | 'admin';
+    role: 'user' | 'admin' | 'order_manager';
     status: 'active' | 'inactive';
   }) => {
     if (!selectedUserForEdit) return;
@@ -469,6 +469,7 @@ export default function AdminUsersClient() {
               >
                 <option value="all">Role: All</option>
                 <option value="user">User</option>
+                <option value="order_manager">Order Manager</option>
                 <option value="admin">Admin</option>
               </select>
 
@@ -595,9 +596,11 @@ export default function AdminUsersClient() {
                             <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                               u.role === 'admin'
                                 ? 'bg-[#1F3A2E] text-[#D4A373]'
+                                : u.role === 'order_manager'
+                                ? 'bg-blue-50 text-blue-700 border border-blue-200'
                                 : 'bg-slate-100 text-slate-700'
                             }`}>
-                              {u.role}
+                              {u.role === 'order_manager' ? 'Order Manager' : u.role}
                             </span>
                           </td>
 

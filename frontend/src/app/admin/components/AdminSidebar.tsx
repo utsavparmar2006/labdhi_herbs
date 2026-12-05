@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import OriginalTransparentLogo from '../../../components/OriginalTransparentLogo';
@@ -54,19 +54,39 @@ export default function AdminSidebar({
   onCloseMobile,
 }: AdminSidebarProps) {
   const pathname = usePathname();
+  const [userRole, setUserRole] = useState<string>('admin');
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('user');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed?.role) setUserRole(parsed.role);
+        }
+      } catch {}
+    }
+  }, []);
+
+  const visibleNavItems =
+    userRole === 'order_manager'
+      ? NAV_ITEMS.filter((item) => item.href === '/admin/orders')
+      : NAV_ITEMS;
+
+  const homeHref = userRole === 'order_manager' ? '/admin/orders' : '/admin/dashboard';
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-[#14261E] text-white selection:bg-[#1F3A2E] selection:text-white">
       
       {/* Brand Header */}
       <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
-        <Link href="/admin/dashboard" className="flex items-center gap-3">
+        <Link href={homeHref} className="flex items-center gap-3">
           <div className="bg-white px-2.5 py-1.5 rounded-xl shadow-xs border border-white/20 flex items-center justify-center shrink-0">
             <OriginalTransparentLogo className="h-8 w-auto" isDarkBackground={false} />
           </div>
           {!isCollapsed && (
             <span className="font-bold text-xs uppercase tracking-wider text-[#D4A373]">
-              Admin Panel
+              {userRole === 'order_manager' ? 'Order Portal' : 'Admin Panel'}
             </span>
           )}
         </Link>
@@ -91,7 +111,7 @@ export default function AdminSidebar({
 
       {/* Navigation Links */}
       <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
-        {NAV_ITEMS.map((item) => {
+        {visibleNavItems.map((item) => {
           const Icon = item.icon;
           const isActive =
             pathname === item.href ||

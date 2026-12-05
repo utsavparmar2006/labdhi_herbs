@@ -96,13 +96,14 @@ export default function AdminLoginClient() {
         throw new Error(data.message || 'Invalid admin email or password.');
       }
 
-      // STRICT ADMIN ROLE CHECK: Only users with 'admin' role are permitted
-      if (data.data?.user?.role !== 'admin') {
+      // STRICT ROLE CHECK: Only 'admin' or 'order_manager' roles are permitted
+      const userRole = data.data?.user?.role;
+      if (userRole !== 'admin' && userRole !== 'order_manager') {
         if (typeof window !== 'undefined') {
           localStorage.removeItem('accessToken');
           localStorage.removeItem('user');
         }
-        throw new Error('Access Denied: This account does not have administrator privileges.');
+        throw new Error('Access Denied: This account does not have administrator or order manager privileges.');
       }
 
       // Store Auth Tokens & User Profile for admin
@@ -120,11 +121,16 @@ export default function AdminLoginClient() {
         }
       }
 
-      setSuccessMessage('Authentication successful! Opening dashboard...');
+      const targetRoute = userRole === 'order_manager' ? '/admin/orders' : '/admin/dashboard';
+      setSuccessMessage(
+        userRole === 'order_manager'
+          ? 'Authentication successful! Opening Orders panel...'
+          : 'Authentication successful! Opening dashboard...'
+      );
       
       setTimeout(() => {
         setIsLoading(false);
-        router.push('/admin/dashboard');
+        router.push(targetRoute);
       }, 1000);
 
     } catch (err: any) {

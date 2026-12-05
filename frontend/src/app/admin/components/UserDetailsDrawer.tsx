@@ -7,7 +7,7 @@ interface UserData {
   name: string;
   email: string;
   phone?: string;
-  role: 'user' | 'admin';
+  role: 'user' | 'admin' | 'order_manager';
   status: 'active' | 'inactive';
   isOnline?: boolean;
   lastLoginAt?: string;
@@ -90,9 +90,13 @@ export default function UserDetailsDrawer({
               </span>
 
               <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                user.role === 'admin' ? 'bg-[#D4A373] text-[#1F3A2E]' : 'bg-white/10 text-emerald-200'
+                user.role === 'admin'
+                  ? 'bg-[#D4A373] text-[#1F3A2E]'
+                  : user.role === 'order_manager'
+                  ? 'bg-blue-400/20 text-blue-200 border border-blue-300/30'
+                  : 'bg-white/10 text-emerald-200'
               }`}>
-                Role: {user.role}
+                Role: {user.role === 'order_manager' ? 'Order Manager' : user.role}
               </span>
 
               <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${

@@ -405,14 +405,14 @@ export default function Header({
                           <span>Track Order</span>
                         </Link>
 
-                        {user.role === 'admin' && (
+                        {(user.role === 'admin' || user.role === 'order_manager') && (
                           <Link
-                            href="/admin/dashboard"
+                            href={user.role === 'order_manager' ? '/admin/orders' : '/admin/dashboard'}
                             onClick={() => setUserDropdownOpen(false)}
                             className="w-full text-left px-4 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors flex items-center gap-2.5"
                           >
                             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                            <span>Admin Dashboard</span>
+                            <span>{user.role === 'order_manager' ? 'Orders Panel' : 'Admin Dashboard'}</span>
                           </Link>
                         )}
                       </div>
@@ -590,15 +590,15 @@ export default function Header({
                       </Link>
                     </div>
 
-                    {/* Admin Dashboard if Admin */}
-                    {user.role === 'admin' && (
+                    {/* Admin / Order Manager Dashboard */}
+                    {(user.role === 'admin' || user.role === 'order_manager') && (
                       <Link
-                        href="/admin/dashboard"
+                        href={user.role === 'order_manager' ? '/admin/orders' : '/admin/dashboard'}
                         onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold transition-all shadow-xs"
                       >
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Admin Dashboard</span>
+                        <span>{user.role === 'order_manager' ? 'Orders Panel' : 'Admin Dashboard'}</span>
                       </Link>
                     )}
 

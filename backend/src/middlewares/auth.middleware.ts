@@ -95,3 +95,18 @@ export const verifyAdmin = (
   }
   next();
 };
+
+export const verifyOrderManagerOrAdmin = (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+): void => {
+  if (!req.user || (req.user.role !== 'admin' && req.user.role !== 'order_manager')) {
+    res.status(403).json({
+      success: false,
+      message: 'Forbidden - Order Manager or Administrator access required',
+    });
+    return;
+  }
+  next();
+};

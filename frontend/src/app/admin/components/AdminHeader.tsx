@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { Menu, Bell, User, ChevronDown, LogOut, ShieldCheck } from 'lucide-react';
 import { authLogout } from '../../../services/api';
 
@@ -12,7 +12,8 @@ interface AdminHeaderProps {
 
 export default function AdminHeader({ onToggleMobileMenu, title = 'User Management' }: AdminHeaderProps) {
   const router = useRouter();
-  const [adminUser, setAdminUser] = useState<{ name: string; email: string } | null>(null);
+  const pathname = usePathname();
+  const [adminUser, setAdminUser] = useState<{ name: string; email: string; role?: string } | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   useEffect(() => {
@@ -27,10 +28,15 @@ export default function AdminHeader({ onToggleMobileMenu, title = 'User Manageme
 
       try {
         const parsed = JSON.parse(saved);
-        if (parsed.role !== 'admin') {
+        if (parsed.role !== 'admin' && parsed.role !== 'order_manager') {
           localStorage.removeItem('accessToken');
           localStorage.removeItem('user');
           router.push('/admin/login');
+          return;
+        }
+        // Restrict order_manager strictly to /admin/orders
+        if (parsed.role === 'order_manager' && pathname && !pathname.startsWith('/admin/orders')) {
+          router.replace('/admin/orders');
           return;
         }
         setAdminUser(parsed);
@@ -40,7 +46,7 @@ export default function AdminHeader({ onToggleMobileMenu, title = 'User Manageme
         router.push('/admin/login');
       }
     }
-  }, [router]);
+  }, [router, pathname]);
 
   const handleLogout = async () => {
     await authLogout();
@@ -99,6 +105,9 @@ export default function AdminHeader({ onToggleMobileMenu, title = 'User Manageme
               <div className="px-4 py-2 border-b border-[#EFE9DD] space-y-0.5">
                 <p className="text-xs font-bold text-[#1F3A2E] truncate">{adminUser?.name || 'Labdhi Admin'}</p>
                 <p className="text-[10px] text-slate-500 truncate">{adminUser?.email || 'admin@labdhiherbs.com'}</p>
+                <span className="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#1F3A2E]/10 text-[#1F3A2E]">
+                  {adminUser?.role === 'order_manager' ? 'Order Manager' : 'Administrator'}
+                </span>
               </div>
 
               <button

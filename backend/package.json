@@ -7,6 +7,7 @@
     "dev": "nodemon",
     "build": "tsc",
     "seed:admin": "tsx src/scripts/seedAdmin.ts",
+    "seed:order-manager": "tsx src/scripts/seedOrderManager.ts",
     "s3:sync": "tsx src/scripts/migrateUploadsToS3.ts",
     "media:compress": "tsx src/scripts/compressExistingMedia.ts",
     "start": "node dist/server.js"

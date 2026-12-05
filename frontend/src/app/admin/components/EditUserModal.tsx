@@ -8,7 +8,7 @@ interface UserData {
   name: string;
   email: string;
   phone?: string;
-  role: 'user' | 'admin';
+  role: 'user' | 'admin' | 'order_manager';
   status: 'active' | 'inactive';
 }
 
@@ -20,7 +20,7 @@ interface EditUserModalProps {
     name: string;
     email: string;
     phone: string;
-    role: 'user' | 'admin';
+    role: 'user' | 'admin' | 'order_manager';
     status: 'active' | 'inactive';
   }) => Promise<void>;
 }
@@ -29,7 +29,7 @@ export default function EditUserModal({ user, isOpen, onClose, onSave }: EditUse
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [role, setRole] = useState<'user' | 'admin'>('user');
+  const [role, setRole] = useState<'user' | 'admin' | 'order_manager'>('user');
   const [status, setStatus] = useState<'active' | 'inactive'>('active');
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -134,11 +134,12 @@ export default function EditUserModal({ user, isOpen, onClose, onSave }: EditUse
               <label className="font-bold text-slate-700 uppercase tracking-wider">Role</label>
               <select
                 value={role}
-                onChange={(e) => setRole(e.target.value as 'user' | 'admin')}
+                onChange={(e) => setRole(e.target.value as 'user' | 'admin' | 'order_manager')}
                 className="w-full px-3 py-2.5 rounded-xl border border-[#EFE9DD] bg-[#F8F6F0]/50 text-slate-800 font-bold focus:outline-none"
               >
                 <option value="user">User</option>
-                <option value="admin">Admin</option>
+                <option value="order_manager">Order Manager (Orders Only)</option>
+                <option value="admin">Admin (Full Access)</option>
               </select>
             </div>
 

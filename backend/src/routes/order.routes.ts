@@ -7,7 +7,7 @@ import {
   getMyOrders,
   trackOrderByNumber,
 } from '../controllers/order.controller.js';
-import { verifyJWT, verifyAdmin } from '../middlewares/auth.middleware.js';
+import { verifyJWT, verifyOrderManagerOrAdmin } from '../middlewares/auth.middleware.js';
 import { orderLimiter } from '../middlewares/rateLimiter.js';
 
 const router = Router();
@@ -20,9 +20,9 @@ router.post('/', orderLimiter, verifyJWT, createOrder);
 router.get('/track/:orderId', trackOrderByNumber);
 router.get('/:id', getOrderById);
 
-// Admin routes for order tracking and status transitions
-router.get('/', verifyJWT, verifyAdmin, getAllOrders);
-router.patch('/:id/status', verifyJWT, verifyAdmin, updateOrderStatus);
-router.put('/:id/status', verifyJWT, verifyAdmin, updateOrderStatus);
+// Admin & Order Manager routes for order tracking and status transitions
+router.get('/', verifyJWT, verifyOrderManagerOrAdmin, getAllOrders);
+router.patch('/:id/status', verifyJWT, verifyOrderManagerOrAdmin, updateOrderStatus);
+router.put('/:id/status', verifyJWT, verifyOrderManagerOrAdmin, updateOrderStatus);
 
 export default router;

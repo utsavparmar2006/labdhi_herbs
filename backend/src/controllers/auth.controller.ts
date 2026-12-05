@@ -152,11 +152,11 @@ export const loginUser = async (
       return;
     }
 
-    // If logging in via Admin portal, enforce admin role strictly
-    if (req.body.adminOnly && user.role !== 'admin') {
+    // If logging in via Admin portal, enforce admin or order_manager role strictly
+    if (req.body.adminOnly && user.role !== 'admin' && user.role !== 'order_manager') {
       res.status(403).json({
         success: false,
-        message: 'Access Denied: This account does not have administrator privileges.',
+        message: 'Access Denied: This account does not have administrator or order manager privileges.',
       });
       return;
     }

@@ -11,7 +11,7 @@ export interface IUser extends Document {
   state?: string;
   pincode?: string;
   password?: string;
-  role: 'user' | 'admin';
+  role: 'user' | 'admin' | 'order_manager';
   status: 'active' | 'inactive';
   isOnline: boolean;
   isSubscribed?: boolean;
@@ -79,7 +79,7 @@ const userSchema = new Schema<IUser>(
     },
     role: {
       type: String,
-      enum: ['user', 'admin'],
+      enum: ['user', 'admin', 'order_manager'],
       default: 'user',
     },
     status: {
