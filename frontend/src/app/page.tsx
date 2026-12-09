@@ -9,7 +9,6 @@ import CategoryGrid from '../components/CategoryGrid';
 import FeaturedProducts from '../components/FeaturedProducts';
 import AboutSection from '../components/AboutSection';
 import PromoBannerCarousel from '../components/PromoBannerCarousel';
-import WhyChooseUs from '../components/WhyChooseUs';
 import BlogSection from '../components/BlogSection';
 import QuickViewModal from '../components/QuickViewModal';
 import CartDrawer from '../components/CartDrawer';
@@ -76,9 +75,6 @@ export default function Home() {
 
         {/* Dynamic Promotional Banner Slider from Admin Settings */}
         <PromoBannerCarousel />
-
-        {/* Why Choose Labdhi Herbs */}
-        <WhyChooseUs />
 
         {/* Herbal Wellness Journal */}
         <BlogSection />

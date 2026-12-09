@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import SmoothScroll from '../../components/SmoothScroll';
 import Header from '../../components/Header';
-import BrandValuesGrid from '../../components/BrandValuesGrid';
+import AboutSection from '../../components/AboutSection';
 import HerbalProcess from '../../components/HerbalProcess';
 import QuickViewModal from '../../components/QuickViewModal';
 import CartDrawer from '../../components/CartDrawer';
@@ -79,156 +79,24 @@ export default function AboutClient() {
         </section>
 
         {/* Main Content Layout */}
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
-          
-          {/* Section 01: Founding Mission & Transparency Promise (From Original Platform) */}
-          <section className="p-8 sm:p-14 rounded-3xl bg-[#14261E] text-[#EFE9DD] border border-[#71846C]/30 shadow-2xl relative overflow-hidden space-y-8">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
 
-            <div className="max-w-3xl space-y-3 relative z-10">
-              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-white leading-snug">
-                Transparent, Commission-Free &amp; Reliable Ayurvedic Care
-              </h2>
-              <p className="text-xs sm:text-sm text-emerald-100/80 font-light leading-relaxed">
-                As set forth since our inception on the original Labdhi Herbs platform, our foundational purpose has remained unwavering:
-              </p>
-            </div>
+          {/* Dynamic About Section (Same dynamic content as Homepage) */}
+          <div className="-mx-4 sm:-mx-6 lg:-mx-8">
+            <AboutSection />
+          </div>
 
-            {/* Old Website Core Quote */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm relative z-10 space-y-3">
-              <blockquote className="font-serif italic text-sm sm:text-base text-emerald-100 font-light leading-relaxed border-l-2 border-[#D4A373] pl-4">
-                &ldquo;To provide transparent, commission-free, fast and reliable wide range of quality and value-for-money products and services, all under one roof.&rdquo;
-              </blockquote>
-              <p className="text-[11px] text-[#D4A373] font-semibold pl-4">
-                — Core Founding Charter, Labdhi Herbs Surat
-              </p>
-            </div>
+          {/* Dynamic Rich Story Content from Admin Panel (Settings -> About Us) */}
+          {settings?.aboutUs?.content && (
+            <section className="p-8 sm:p-12 rounded-3xl bg-white border border-[#EFE9DD] shadow-xs">
+              <div
+                className="prose prose-sm sm:prose-base max-w-none text-slate-700 prose-headings:font-serif prose-headings:text-[#1A201C] prose-a:text-[#1F3A2E]"
+                dangerouslySetInnerHTML={{ __html: settings.aboutUs.content }}
+              />
+            </section>
+          )}
 
-            {/* 3 Pillars from Old Website */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10 pt-2">
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-                <h3 className="font-serif text-base font-bold text-white">Direct-to-Customer</h3>
-                <p className="text-xs text-emerald-100/70 font-light leading-relaxed">
-                  We don't act as commission-charging middlemen. By connecting our Surat workshop directly to you, we eliminate inflated retail margins so you receive genuine quality at honest prices.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center">
-                  <Leaf className="w-4 h-4" />
-                </div>
-                <h3 className="font-serif text-base font-bold text-white">All Under One Roof</h3>
-                <p className="text-xs text-emerald-100/70 font-light leading-relaxed">
-                  A comprehensive herbal portfolio: from our celebrated Roopotkarsh Vilepan and face packs to pure hair oils, skincare ointments, and targeted muscle care remedies.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center">
-                  <Heart className="w-4 h-4" />
-                </div>
-                <h3 className="font-serif text-base font-bold text-white">Direct Communication</h3>
-                <p className="text-xs text-emerald-100/70 font-light leading-relaxed">
-                  We understand the importance of direct dialogue between herbalist and user. We bridge all communication gaps with fast WhatsApp and phone assistance for real usage guidance.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 03: Heritage Product Lines Under One Roof */}
-          <section className="space-y-6 pt-6 border-t border-[#EFE9DD]">
-            <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-[11px] font-bold text-[#71846C] uppercase tracking-wider">
-                Comprehensive Ayurvedic Care
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1A201C]">
-                Our Signature Formulation Heritage
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 font-light">
-                Developed over years of dedicated research in Gujarat, serving thousands of satisfied households.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="p-6 rounded-3xl bg-white border border-[#EFE9DD] space-y-3 shadow-xs hover:shadow-md transition-shadow">
-                <div className="w-10 h-10 rounded-2xl bg-[#1F3A2E]/10 text-[#1F3A2E] flex items-center justify-center font-bold text-sm">
-                  01
-                </div>
-                <h3 className="font-serif text-lg font-bold text-[#1A201C]">Skin &amp; Face Care</h3>
-                <p className="text-xs text-slate-500 font-light leading-relaxed">
-                  Our face care essentials, including our face wash and face pack, are specifically formulated to control oil, target acne, diminish scars, smooth pits, and reduce tanning. For complete body care, our natural skincare line helps regulate excessive sweating, eliminate body odor, and provide long-lasting hydration against dryness.
-                </p>
-                <div className="pt-2 text-[11px] font-bold text-[#1F3A2E]">
-                  100% herbal Face wash, Face pack &amp; body wash
-                </div>
-              </div>
-
-              <div className="p-6 rounded-3xl bg-white border border-[#EFE9DD] space-y-3 shadow-xs hover:shadow-md transition-shadow">
-                <div className="w-10 h-10 rounded-2xl bg-[#1F3A2E]/10 text-[#1F3A2E] flex items-center justify-center font-bold text-sm">
-                  02
-                </div>
-                <h3 className="font-serif text-lg font-bold text-[#1A201C]">Ayurvedic Hair Care</h3>
-                <p className="text-xs text-slate-500 font-light leading-relaxed">
-                  Infused with Jatamansi, Amla, and Tagar, our <strong>Ayurvedic Hair Growth Oil &amp; Hair Pack</strong> works from follicular roots to combat hair fall, premature graying, dandruff and dry scalp.
-                </p>
-                <div className="pt-2 text-[11px] font-bold text-[#1F3A2E]">
-                  Cold-Pressed Botanical Oils
-                </div>
-              </div>
-
-              <div className="p-6 rounded-3xl bg-white border border-[#EFE9DD] space-y-3 shadow-xs hover:shadow-md transition-shadow">
-                <div className="w-10 h-10 rounded-2xl bg-[#1F3A2E]/10 text-[#1F3A2E] flex items-center justify-center font-bold text-sm">
-                  03
-                </div>
-                <h3 className="font-serif text-lg font-bold text-[#1A201C]">Muscle &amp; Joint Care</h3>
-                <p className="text-xs text-slate-500 font-light leading-relaxed">
-                  Therapeutic formulation crafted with Camphor, Erand and Jyotishmati for natural pain alleviation, joint stiffness relief, and mobility restoration.
-                </p>
-                <div className="pt-2 text-[11px] font-bold text-[#1F3A2E]">
-                  Deep Tissue Pain Relieving Herbs
-                </div>
-              </div>
-
-              <div className="p-6 rounded-3xl bg-white border border-[#EFE9DD] space-y-3 shadow-xs hover:shadow-md transition-shadow">
-                <div className="w-10 h-10 rounded-2xl bg-[#1F3A2E]/10 text-[#1F3A2E] flex items-center justify-center font-bold text-sm">
-                  04
-                </div>
-                <h3 className="font-serif text-lg font-bold text-[#1A201C]">Targeted Ointments</h3>
-                <p className="text-xs text-slate-500 font-light leading-relaxed">
-                  Our iconic <strong>Soft-N-Silky Skincare Ointment</strong> provides deep dermis healing for cracked heels, irritated skin, and stubborn dryness.
-                </p>
-                <div className="pt-2 text-[11px] font-bold text-[#1F3A2E]">
-                  Ayurvedic Soothing Balms
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 04: Philosophy Statement Block */}
-          <section className="p-8 sm:p-14 rounded-3xl bg-white border border-[#EFE9DD] text-center space-y-6 shadow-xs max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1F3A2E]/10 text-[#1F3A2E] text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#B58A5A]" />
-              <span>Our Philosophy</span>
-            </div>
-
-            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1A201C] leading-snug">
-              "Nature is at the heart of everything we create."
-            </h2>
-
-            <p className="text-xs sm:text-sm text-slate-600 font-light max-w-2xl mx-auto leading-relaxed">
-              We believe true health and beauty do not require synthetic chemicals, parabens, or artificial fragrance. By honoring ancient Ayurvedic recipes and harvesting botanical ingredients at peak potency, we create formulations that work in harmony with your body.
-            </p>
-          </section>
-
-          {/* Section 05: Brand Values Grid */}
-          <section className="space-y-3 pt-6 border-t border-[#EFE9DD]">
-            <BrandValuesGrid />
-          </section>
-
-          {/* Section 06: Herbal Process Showcase */}
+          {/* Herbal Process Showcase */}
           <section className="space-y-3 pt-6 border-t border-[#EFE9DD]">
             <HerbalProcess />
           </section>

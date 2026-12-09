@@ -80,7 +80,18 @@ interface SiteSettings {
     youtube: string;
     twitter: string;
   };
-  aboutUs: { content: string };
+  aboutUs: {
+    title: string;
+    subtitle: string;
+    description: string;
+    image: string;
+    badgeTitle: string;
+    badgeText: string;
+    highlights: string[];
+    ctaText: string;
+    ctaLink: string;
+    content: string;
+  };
   termsAndConditions: string;
   privacyPolicy: string;
   refundPolicy: string;
@@ -740,7 +751,26 @@ export default function AdminSettingsClient() {
       youtube: '',
       twitter: '',
     },
-    aboutUs: { content: '' },
+    aboutUs: {
+      title: 'Rooted in Pure Botanical Wisdom',
+      subtitle:
+        'Labdhi Herbs was founded with a simple, uncompromising promise: to bring pure, unadulterated Ayurvedic wellness directly from mother nature to your daily care routine.',
+      description:
+        'We carefully source wild Jatamansi, Saffron, raw sandalwood, and fresh neem leaves to craft skin face packs, hair restoration oils, and joint-relieving remedies. Every formulation is free from artificial preservatives, harsh parabens, synthetic dyes & added chemicals.',
+      image:
+        'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000',
+      badgeTitle: 'Surat Heritage',
+      badgeText: 'Formulated at Surat, Gujarat with authentic Ayurvedic processes.',
+      highlights: [
+        '100% Organic Extracts',
+        'Handcrafted Small Batches',
+        'Zero Paraben & Sulfates',
+        'Dermatologically Gentle',
+      ],
+      ctaText: 'Shop Authentic Products',
+      ctaLink: '#products',
+      content: '',
+    },
     termsAndConditions: '',
     privacyPolicy: '',
     refundPolicy: '',
@@ -887,7 +917,20 @@ export default function AdminSettingsClient() {
     })
       .then((r) => r.json())
       .then((d) => {
-        if (d.success && d.data) setSettings({ ...defaultSettings, ...d.data });
+        if (d.success && d.data) {
+          setSettings({
+            ...defaultSettings,
+            ...d.data,
+            aboutUs: {
+              ...defaultSettings.aboutUs,
+              ...(d.data.aboutUs || {}),
+              highlights:
+                Array.isArray(d.data.aboutUs?.highlights) && d.data.aboutUs.highlights.length > 0
+                  ? d.data.aboutUs.highlights
+                  : defaultSettings.aboutUs.highlights,
+            },
+          });
+        }
       })
       .catch(() => {})
       .finally(() => setLoading(false));
@@ -3033,18 +3076,137 @@ export default function AdminSettingsClient() {
       // ── About Us ─────────────────────────────────────────────────────────────
       case 'about':
         return (
-          <SettingsCard title="About Us" icon={Info}>
-            <div className="space-y-4">
+          <SettingsCard title="About Us (Homepage &amp; About Page)" icon={Info}>
+            <div className="space-y-6">
               <p className="text-sm text-slate-500">
-                This content appears on the About Us page and in brand story sections.
+                Customize the About Us section shown on the Homepage and the full About Us page.
               </p>
-              <FormField label="About Us Content">
+
+              {/* Homepage About Section Fields */}
+              <div className="p-5 rounded-2xl bg-[#F8F6F0]/60 border border-[#EFE9DD] space-y-4">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#1F3A2E]">
+                  Homepage About Section
+                </h4>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormField label="Main Heading">
+                    <TextInput
+                      value={settings.aboutUs.title || ''}
+                      onChange={(v: string) =>
+                        setField('aboutUs', { ...settings.aboutUs, title: v })
+                      }
+                      placeholder="Rooted in Pure Botanical Wisdom"
+                    />
+                  </FormField>
+
+                  <FormField label="Heritage Badge Title">
+                    <TextInput
+                      value={settings.aboutUs.badgeTitle || ''}
+                      onChange={(v: string) =>
+                        setField('aboutUs', { ...settings.aboutUs, badgeTitle: v })
+                      }
+                      placeholder="Surat Heritage"
+                    />
+                  </FormField>
+                </div>
+
+                <FormField label="Lead Subtitle">
+                  <TextInput
+                    value={settings.aboutUs.subtitle || ''}
+                    onChange={(v: string) =>
+                      setField('aboutUs', { ...settings.aboutUs, subtitle: v })
+                    }
+                    placeholder="Labdhi Herbs was founded with a simple, uncompromising promise..."
+                  />
+                </FormField>
+
+                <FormField label="Description Paragraph">
+                  <textarea
+                    rows={3}
+                    value={settings.aboutUs.description || ''}
+                    onChange={(e) =>
+                      setField('aboutUs', { ...settings.aboutUs, description: e.target.value })
+                    }
+                    placeholder="We carefully source wild Jatamansi, Saffron..."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EFE9DD] bg-white text-sm text-slate-800 focus:outline-none focus:border-[#1F3A2E]"
+                  />
+                </FormField>
+
+                <FormField label="Heritage Badge Text">
+                  <TextInput
+                    value={settings.aboutUs.badgeText || ''}
+                    onChange={(v: string) =>
+                      setField('aboutUs', { ...settings.aboutUs, badgeText: v })
+                    }
+                    placeholder="Formulated at Surat, Gujarat with authentic Ayurvedic processes."
+                  />
+                </FormField>
+
+                <ImageFolderPicker
+                  label="About Us Showcase Photo"
+                  value={settings.aboutUs.image || ''}
+                  onChange={(url: string) =>
+                    setField('aboutUs', { ...settings.aboutUs, image: url })
+                  }
+                  aspectRatio="landscape"
+                  recommendedDimensions="1000 × 800 px"
+                />
+
+                {/* 4 Highlights */}
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    4 Core Highlights (Checklist)
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[0, 1, 2, 3].map((idx) => (
+                      <TextInput
+                        key={idx}
+                        value={(settings.aboutUs.highlights || [])[idx] || ''}
+                        onChange={(v: string) => {
+                          const next = [...(settings.aboutUs.highlights || ['', '', '', ''])];
+                          next[idx] = v;
+                          setField('aboutUs', { ...settings.aboutUs, highlights: next });
+                        }}
+                        placeholder={`Highlight ${idx + 1}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormField label="Button Text">
+                    <TextInput
+                      value={settings.aboutUs.ctaText || ''}
+                      onChange={(v: string) =>
+                        setField('aboutUs', { ...settings.aboutUs, ctaText: v })
+                      }
+                      placeholder="Shop Authentic Products"
+                    />
+                  </FormField>
+
+                  <FormField label="Button Link">
+                    <TextInput
+                      value={settings.aboutUs.ctaLink || ''}
+                      onChange={(v: string) =>
+                        setField('aboutUs', { ...settings.aboutUs, ctaLink: v })
+                      }
+                      placeholder="#products or /shop"
+                    />
+                  </FormField>
+                </div>
+              </div>
+
+              {/* Full /about Page Rich Content */}
+              <FormField label="About Us Page — Extended Story (Displayed on /about page)">
                 <RichEditor
-                  value={settings.aboutUs.content}
-                  onChange={(v: string) => setField('aboutUs', { content: v })}
+                  value={settings.aboutUs.content || ''}
+                  onChange={(v: string) =>
+                    setField('aboutUs', { ...settings.aboutUs, content: v })
+                  }
                 />
               </FormField>
-              <SaveButton onClick={saveAbout} loading={saving} />
+
+              <SaveButton onClick={saveAbout} loading={saving} label="Save About Us Content" />
             </div>
           </SettingsCard>
         );

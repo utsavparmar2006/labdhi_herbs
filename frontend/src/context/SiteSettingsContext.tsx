@@ -36,14 +36,25 @@ export interface BannerData {
   order: number;
 }
 
+export interface AboutUsData {
+  title?: string;
+  subtitle?: string;
+  description?: string;
+  image?: string;
+  badgeTitle?: string;
+  badgeText?: string;
+  highlights?: string[];
+  ctaText?: string;
+  ctaLink?: string;
+  content: string;
+}
+
 export interface SiteSettingsData {
   // 1. Profile
   profile: AdminProfileData;
 
   // 2. About Us
-  aboutUs: {
-    content: string;
-  };
+  aboutUs: AboutUsData;
 
   // 3–6. Legal Policies
   termsAndConditions: string;
@@ -170,6 +181,23 @@ const DEFAULT_PROFILE: AdminProfileData = {
 const DEFAULT_SETTINGS: SiteSettingsData = {
   profile: DEFAULT_PROFILE,
   aboutUs: {
+    title: 'Rooted in Pure Botanical Wisdom',
+    subtitle:
+      'Labdhi Herbs was founded with a simple, uncompromising promise: to bring pure, unadulterated Ayurvedic wellness directly from mother nature to your daily care routine.',
+    description:
+      'We carefully source wild Jatamansi, Saffron, raw sandalwood, and fresh neem leaves to craft skin face packs, hair restoration oils, and joint-relieving remedies. Every formulation is free from artificial preservatives, harsh parabens, synthetic dyes & added chemicals.',
+    image:
+      'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000',
+    badgeTitle: 'Surat Heritage',
+    badgeText: 'Formulated at Surat, Gujarat with authentic Ayurvedic processes.',
+    highlights: [
+      '100% Organic Extracts',
+      'Handcrafted Small Batches',
+      'Zero Paraben & Sulfates',
+      'Dermatologically Gentle',
+    ],
+    ctaText: 'Shop Authentic Products',
+    ctaLink: '#products',
     content:
       '<p>Labdhi Herbs was founded in Surat with a commitment to pure, chemical-free herbal formulations rooted in genuine Gujarati Ayurvedic heritage. Every formulation is handcrafted using 100% botanical ingredients at peak potency.</p>',
   },
@@ -386,7 +414,15 @@ export function SiteSettingsProvider({ children }: { children: React.ReactNode }
           state: activeState,
           logoLight: activeLogo,
           logoDark: activeLogo,
-          aboutUs: d.aboutUs?.content ? d.aboutUs : DEFAULT_SETTINGS.aboutUs,
+          aboutUs: {
+            ...DEFAULT_SETTINGS.aboutUs,
+            ...(d.aboutUs || {}),
+            highlights:
+              Array.isArray(d.aboutUs?.highlights) && d.aboutUs.highlights.length > 0
+                ? d.aboutUs.highlights
+                : DEFAULT_SETTINGS.aboutUs.highlights,
+            content: d.aboutUs?.content || DEFAULT_SETTINGS.aboutUs.content,
+          },
           termsAndConditions: d.termsAndConditions || DEFAULT_SETTINGS.termsAndConditions,
           privacyPolicy: d.privacyPolicy || DEFAULT_SETTINGS.privacyPolicy,
           refundPolicy: d.refundPolicy || DEFAULT_SETTINGS.refundPolicy,

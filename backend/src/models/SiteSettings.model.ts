@@ -20,6 +20,15 @@ export interface ISiteSettings extends Document {
   footerDescription?: string;
   // About Us
   aboutUs: {
+    title?: string;
+    subtitle?: string;
+    description?: string;
+    image?: string;
+    badgeTitle?: string;
+    badgeText?: string;
+    highlights?: string[];
+    ctaText?: string;
+    ctaLink?: string;
     content: string;
   };
   // Legal & Policy Content (rich text)
@@ -184,6 +193,50 @@ const SiteSettingsSchema: Schema = new Schema(
       twitter: { type: String, default: '' },
     },
     aboutUs: {
+      title: {
+        type: String,
+        default: 'Rooted in Pure Botanical Wisdom',
+      },
+      subtitle: {
+        type: String,
+        default:
+          'Labdhi Herbs was founded with a simple, uncompromising promise: to bring pure, unadulterated Ayurvedic wellness directly from mother nature to your daily care routine.',
+      },
+      description: {
+        type: String,
+        default:
+          'We carefully source wild Jatamansi, Saffron, raw sandalwood, and fresh neem leaves to craft skin face packs, hair restoration oils, and joint-relieving remedies. Every formulation is free from artificial preservatives, harsh parabens, synthetic dyes & added chemicals.',
+      },
+      image: {
+        type: String,
+        default:
+          'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000',
+      },
+      badgeTitle: {
+        type: String,
+        default: 'Surat Heritage',
+      },
+      badgeText: {
+        type: String,
+        default: 'Formulated at Surat, Gujarat with authentic Ayurvedic processes.',
+      },
+      highlights: {
+        type: [String],
+        default: [
+          '100% Organic Extracts',
+          'Handcrafted Small Batches',
+          'Zero Paraben & Sulfates',
+          'Dermatologically Gentle',
+        ],
+      },
+      ctaText: {
+        type: String,
+        default: 'Shop Authentic Products',
+      },
+      ctaLink: {
+        type: String,
+        default: '#products',
+      },
       content: {
         type: String,
         default:
