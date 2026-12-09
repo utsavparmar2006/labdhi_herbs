@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import AdminSidebar from '../components/AdminSidebar';
 import AdminHeader from '../components/AdminHeader';
 import RichEditor from '../components/RichEditor';
+import ImageFolderPicker from '../components/ImageFolderPicker';
 import {
   Settings,
   User,
