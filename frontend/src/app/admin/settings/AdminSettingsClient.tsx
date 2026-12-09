@@ -3090,32 +3090,38 @@ export default function AdminSettingsClient() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <FormField label="Main Heading">
-                    <TextInput
+                    <input
+                      type="text"
                       value={settings.aboutUs.title || ''}
-                      onChange={(v: string) =>
-                        setField('aboutUs', { ...settings.aboutUs, title: v })
+                      onChange={(e) =>
+                        setField('aboutUs', { ...settings.aboutUs, title: e.target.value })
                       }
+                      className={inputCls}
                       placeholder="Rooted in Pure Botanical Wisdom"
                     />
                   </FormField>
 
                   <FormField label="Heritage Badge Title">
-                    <TextInput
+                    <input
+                      type="text"
                       value={settings.aboutUs.badgeTitle || ''}
-                      onChange={(v: string) =>
-                        setField('aboutUs', { ...settings.aboutUs, badgeTitle: v })
+                      onChange={(e) =>
+                        setField('aboutUs', { ...settings.aboutUs, badgeTitle: e.target.value })
                       }
+                      className={inputCls}
                       placeholder="Surat Heritage"
                     />
                   </FormField>
                 </div>
 
                 <FormField label="Lead Subtitle">
-                  <TextInput
+                  <input
+                    type="text"
                     value={settings.aboutUs.subtitle || ''}
-                    onChange={(v: string) =>
-                      setField('aboutUs', { ...settings.aboutUs, subtitle: v })
+                    onChange={(e) =>
+                      setField('aboutUs', { ...settings.aboutUs, subtitle: e.target.value })
                     }
+                    className={inputCls}
                     placeholder="Labdhi Herbs was founded with a simple, uncompromising promise..."
                   />
                 </FormField>
@@ -3128,16 +3134,18 @@ export default function AdminSettingsClient() {
                       setField('aboutUs', { ...settings.aboutUs, description: e.target.value })
                     }
                     placeholder="We carefully source wild Jatamansi, Saffron..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EFE9DD] bg-white text-sm text-slate-800 focus:outline-none focus:border-[#1F3A2E]"
+                    className={inputCls}
                   />
                 </FormField>
 
                 <FormField label="Heritage Badge Text">
-                  <TextInput
+                  <input
+                    type="text"
                     value={settings.aboutUs.badgeText || ''}
-                    onChange={(v: string) =>
-                      setField('aboutUs', { ...settings.aboutUs, badgeText: v })
+                    onChange={(e) =>
+                      setField('aboutUs', { ...settings.aboutUs, badgeText: e.target.value })
                     }
+                    className={inputCls}
                     placeholder="Formulated at Surat, Gujarat with authentic Ayurvedic processes."
                   />
                 </FormField>
@@ -3159,14 +3167,16 @@ export default function AdminSettingsClient() {
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {[0, 1, 2, 3].map((idx) => (
-                      <TextInput
+                      <input
                         key={idx}
+                        type="text"
                         value={(settings.aboutUs.highlights || [])[idx] || ''}
-                        onChange={(v: string) => {
+                        onChange={(e) => {
                           const next = [...(settings.aboutUs.highlights || ['', '', '', ''])];
-                          next[idx] = v;
+                          next[idx] = e.target.value;
                           setField('aboutUs', { ...settings.aboutUs, highlights: next });
                         }}
+                        className={inputCls}
                         placeholder={`Highlight ${idx + 1}`}
                       />
                     ))}
@@ -3175,21 +3185,25 @@ export default function AdminSettingsClient() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <FormField label="Button Text">
-                    <TextInput
+                    <input
+                      type="text"
                       value={settings.aboutUs.ctaText || ''}
-                      onChange={(v: string) =>
-                        setField('aboutUs', { ...settings.aboutUs, ctaText: v })
+                      onChange={(e) =>
+                        setField('aboutUs', { ...settings.aboutUs, ctaText: e.target.value })
                       }
+                      className={inputCls}
                       placeholder="Shop Authentic Products"
                     />
                   </FormField>
 
                   <FormField label="Button Link">
-                    <TextInput
+                    <input
+                      type="text"
                       value={settings.aboutUs.ctaLink || ''}
-                      onChange={(v: string) =>
-                        setField('aboutUs', { ...settings.aboutUs, ctaLink: v })
+                      onChange={(e) =>
+                        setField('aboutUs', { ...settings.aboutUs, ctaLink: e.target.value })
                       }
+                      className={inputCls}
                       placeholder="#products or /shop"
                     />
                   </FormField>
