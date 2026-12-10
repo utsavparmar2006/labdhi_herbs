@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import SmoothScroll from '../../components/SmoothScroll';
 import Header from '../../components/Header';
-import AboutSection from '../../components/AboutSection';
 import HerbalProcess from '../../components/HerbalProcess';
 import QuickViewModal from '../../components/QuickViewModal';
 import CartDrawer from '../../components/CartDrawer';
@@ -79,22 +78,103 @@ export default function AboutClient() {
         </section>
 
         {/* Main Content Layout */}
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
 
-          {/* Dynamic About Section (Same dynamic content as Homepage) */}
-          <div className="-mx-4 sm:-mx-6 lg:-mx-8">
-            <AboutSection />
-          </div>
+          {/* Section 01: Dynamic Brand Story & Image (Unique layout for /about page) */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white p-6 sm:p-10 rounded-3xl border border-[#EFE9DD] shadow-xs">
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl overflow-hidden border border-[#EFE9DD] shadow-md">
+                <img
+                  src={
+                    settings?.aboutUs?.image ||
+                    'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1000'
+                  }
+                  alt={settings?.aboutUs?.title || 'Labdhi Herbs Ayurvedic Formulations'}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-[280px] sm:h-[360px] object-cover"
+                />
+              </div>
+            </div>
 
-          {/* Dynamic Rich Story Content from Admin Panel (Settings -> About Us) */}
-          {settings?.aboutUs?.content && (
-            <section className="p-8 sm:p-12 rounded-3xl bg-white border border-[#EFE9DD] shadow-xs">
-              <div
-                className="prose prose-sm sm:prose-base max-w-none text-slate-700 prose-headings:font-serif prose-headings:text-[#1A201C] prose-a:text-[#1F3A2E]"
-                dangerouslySetInnerHTML={{ __html: settings.aboutUs.content }}
-              />
-            </section>
-          )}
+            <div className="lg:col-span-7 space-y-4">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1F3A2E]/10 text-[#1F3A2E] text-[11px] font-bold uppercase tracking-wider">
+                <Leaf className="w-3.5 h-3.5 text-[#B58A5A]" />
+                <span>{settings?.aboutUs?.badgeTitle || 'Surat Heritage'}</span>
+              </span>
+
+              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1A201C] leading-tight">
+                {settings?.aboutUs?.title || 'Rooted in Pure Botanical Wisdom'}
+              </h2>
+
+              {settings?.aboutUs?.content ? (
+                <div
+                  className="prose prose-sm sm:prose-base max-w-none text-slate-600 prose-headings:font-serif prose-headings:text-[#1A201C] prose-a:text-[#1F3A2E]"
+                  dangerouslySetInnerHTML={{ __html: settings.aboutUs.content }}
+                />
+              ) : (
+                <div className="space-y-3 text-xs sm:text-sm text-slate-600 font-light leading-relaxed">
+                  <p>{settings?.aboutUs?.subtitle}</p>
+                  <p>{settings?.aboutUs?.description}</p>
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* Section 02: Founding Mission & Transparency Promise */}
+          <section className="p-8 sm:p-14 rounded-3xl bg-[#14261E] text-[#EFE9DD] border border-[#71846C]/30 shadow-2xl relative overflow-hidden space-y-8">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="max-w-3xl space-y-3 relative z-10">
+              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-white leading-snug">
+                Transparent, Commission-Free &amp; Reliable Ayurvedic Care
+              </h2>
+              <p className="text-xs sm:text-sm text-emerald-100/80 font-light leading-relaxed">
+                As set forth since our inception on the original Labdhi Herbs platform, our foundational purpose has remained unwavering:
+              </p>
+            </div>
+
+            <div className="p-6 sm:p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm relative z-10 space-y-3">
+              <blockquote className="font-serif italic text-sm sm:text-base text-emerald-100 font-light leading-relaxed border-l-2 border-[#D4A373] pl-4">
+                &ldquo;To provide transparent, commission-free, fast and reliable wide range of quality and value-for-money products and services, all under one roof.&rdquo;
+              </blockquote>
+              <p className="text-[11px] text-[#D4A373] font-semibold pl-4">
+                — Core Founding Charter, Labdhi Herbs Surat
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10 pt-2">
+              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                <div className="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
+                <h3 className="font-serif text-base font-bold text-white">Direct-to-Customer</h3>
+                <p className="text-xs text-emerald-100/70 font-light leading-relaxed">
+                  We don&apos;t act as commission-charging middlemen. By connecting our Surat workshop directly to you, we eliminate inflated retail margins so you receive genuine quality at honest prices.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                <div className="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center">
+                  <Leaf className="w-4 h-4" />
+                </div>
+                <h3 className="font-serif text-base font-bold text-white">All Under One Roof</h3>
+                <p className="text-xs text-emerald-100/70 font-light leading-relaxed">
+                  A comprehensive herbal portfolio: from our celebrated Roopotkarsh Vilepan and face packs to pure hair oils, skincare ointments, and targeted muscle care remedies.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                <div className="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center">
+                  <Heart className="w-4 h-4" />
+                </div>
+                <h3 className="font-serif text-base font-bold text-white">Direct Communication</h3>
+                <p className="text-xs text-emerald-100/70 font-light leading-relaxed">
+                  We understand the importance of direct dialogue between herbalist and user. We bridge all communication gaps with fast WhatsApp and phone assistance for real usage guidance.
+                </p>
+              </div>
+            </div>
+          </section>
 
           {/* Herbal Process Showcase */}
           <section className="space-y-3 pt-6 border-t border-[#EFE9DD]">

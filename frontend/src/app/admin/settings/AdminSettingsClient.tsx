@@ -759,7 +759,7 @@ export default function AdminSettingsClient() {
       description:
         'We carefully source wild Jatamansi, Saffron, raw sandalwood, and fresh neem leaves to craft skin face packs, hair restoration oils, and joint-relieving remedies. Every formulation is free from artificial preservatives, harsh parabens, synthetic dyes & added chemicals.',
       image:
-        'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000',
+        'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1000',
       badgeTitle: 'Surat Heritage',
       badgeText: 'Formulated at Surat, Gujarat with authentic Ayurvedic processes.',
       highlights: [

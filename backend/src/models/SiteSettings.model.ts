@@ -210,7 +210,7 @@ const SiteSettingsSchema: Schema = new Schema(
       image: {
         type: String,
         default:
-          'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1000',
+          'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1000',
       },
       badgeTitle: {
         type: String,
