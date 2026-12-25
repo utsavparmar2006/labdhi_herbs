@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import SmoothScroll from '../../components/SmoothScroll';
 import Header from '../../components/Header';
-import HerbalProcess from '../../components/HerbalProcess';
 import QuickViewModal from '../../components/QuickViewModal';
 import CartDrawer from '../../components/CartDrawer';
 import AuthModal from '../../components/AuthModal';
@@ -17,8 +16,6 @@ import AboutGallery from '../../components/AboutGallery';
 import {
   ChevronRight,
   Leaf,
-  ShieldCheck,
-  Heart,
   ArrowRight,
   Sparkles,
   MapPin,
@@ -167,66 +164,6 @@ export default function AboutClient() {
                 </div>
               </div>
             )}
-          </section>
-
-          {/* Section 02: Founding Mission & Transparency Promise */}
-          <section className="p-8 sm:p-14 rounded-3xl bg-[#14261E] text-[#EFE9DD] border border-[#71846C]/30 shadow-2xl relative overflow-hidden space-y-8">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="max-w-3xl space-y-3 relative z-10">
-              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-white leading-snug">
-                Transparent, Commission-Free &amp; Reliable Ayurvedic Care
-              </h2>
-              <p className="text-xs sm:text-sm text-emerald-100/80 font-light leading-relaxed">
-                As set forth since our inception on the original Labdhi Herbs platform, our foundational purpose has remained unwavering:
-              </p>
-            </div>
-
-            <div className="p-6 sm:p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm relative z-10 space-y-3">
-              <blockquote className="font-serif italic text-sm sm:text-base text-emerald-100 font-light leading-relaxed border-l-2 border-[#D4A373] pl-4">
-                &ldquo;To provide transparent, commission-free, fast and reliable wide range of quality and value-for-money products and services, all under one roof.&rdquo;
-              </blockquote>
-              <p className="text-[11px] text-[#D4A373] font-semibold pl-4">
-                — Core Founding Charter, Labdhi Herbs Surat
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10 pt-2">
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
-                <h3 className="font-serif text-base font-bold text-white">Direct-to-Customer</h3>
-                <p className="text-xs text-emerald-100/70 font-light leading-relaxed">
-                  We don&apos;t act as commission-charging middlemen. By connecting our Surat workshop directly to you, we eliminate inflated retail margins so you receive genuine quality at honest prices.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center">
-                  <Leaf className="w-4 h-4" />
-                </div>
-                <h3 className="font-serif text-base font-bold text-white">All Under One Roof</h3>
-                <p className="text-xs text-emerald-100/70 font-light leading-relaxed">
-                  A comprehensive herbal portfolio: from our celebrated Roopotkarsh Vilepan and face packs to pure hair oils, skincare ointments, and targeted muscle care remedies.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#D4A373]/20 text-[#D4A373] flex items-center justify-center">
-                  <Heart className="w-4 h-4" />
-                </div>
-                <h3 className="font-serif text-base font-bold text-white">Direct Communication</h3>
-                <p className="text-xs text-emerald-100/70 font-light leading-relaxed">
-                  We understand the importance of direct dialogue between herbalist and user. We bridge all communication gaps with fast WhatsApp and phone assistance for real usage guidance.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Herbal Process Showcase */}
-          <section className="space-y-3 pt-6 border-t border-[#EFE9DD]">
-            <HerbalProcess />
           </section>
 
           {/* Section 07: Surat Workshop & Direct Contact Verification */}
