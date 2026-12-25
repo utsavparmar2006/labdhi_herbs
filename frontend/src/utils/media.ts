@@ -22,6 +22,8 @@ const OPTIMIZABLE_REMOTES: Array<{ protocol: string; host: RegExp; port?: string
   { protocol: 'http:', host: /^15\.207\.248\.254$/ },
 ];
 
+const DIRECT_CDN_HOST = /(^|\.)(cloudfront\.net|amazonaws\.com)$/i;
+
 /**
  * Turns a stored media path into a loadable URL. Backend-relative paths
  * (e.g. `/uploads/logo.png`) are served by the API server, not by Next.js.
@@ -40,6 +42,8 @@ export function canOptimizeImage(url?: string | null): boolean {
 
   try {
     const parsed = new URL(url);
+    // S3 uploads are already resized to WebP at upload time; proxying them through EC2 only adds load.
+    if (DIRECT_CDN_HOST.test(parsed.hostname) && /\.webp$/i.test(parsed.pathname)) return false;
     return OPTIMIZABLE_REMOTES.some(
       (remote) =>
         remote.protocol === parsed.protocol &&
