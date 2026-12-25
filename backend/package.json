@@ -4,15 +4,15 @@
   "description": "Express.js + TypeScript + MongoDB Backend API for Labdhi Herbs",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "nodemon",
-    "build": "tsc",
+    "dev": "node init && nodemon",
+    "build": "node init && tsc",
     "seed:admin": "tsx src/scripts/seedAdmin.ts",
     "seed:order-manager": "tsx src/scripts/seedOrderManager.ts",
     "s3:sync": "tsx src/scripts/migrateUploadsToS3.ts",
     "media:compress": "tsx src/scripts/compressExistingMedia.ts",
     "media:cleanup": "tsx src/scripts/cleanupUnusedMedia.ts",
     "s3:compress": "tsx src/scripts/compressS3Images.ts",
-    "start": "node dist/server.js"
+    "start": "node init && node dist/server.js"
   },
   "keywords": [],
   "author": "",
