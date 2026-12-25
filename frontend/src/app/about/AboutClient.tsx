@@ -38,6 +38,11 @@ export default function AboutClient() {
   const displayPhone = settings.supportPhone || profile.adminPhone || '+91 93283 49328';
   const displayEmail = settings.supportEmail || profile.adminEmail || 'support@labdhiherbs.com';
   const displayAddress = settings.address || profile.address || '40, Jay Ambe Society, Makkai Pool Rd, Adajan, Surat, Gujarat 395009';
+  const aboutHighlights = (settings?.aboutUs?.highlights || []).filter((h) => h && h.trim());
+  // Rich-text editors leave `<p><br></p>` spacers that render as large blank gaps.
+  const aboutStoryHtml = (settings?.aboutUs?.content || '')
+    .replace(/<p>(\s|&nbsp;|<br\s*\/?>)*<\/p>/gi, '')
+    .trim();
   const aboutImages =
     settings?.aboutUs?.images && settings.aboutUs.images.filter(Boolean).length > 0
       ? settings.aboutUs.images.filter(Boolean)
@@ -89,37 +94,79 @@ export default function AboutClient() {
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
 
           {/* Section 01: Dynamic Brand Story & Image (Unique layout for /about page) */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start bg-white p-6 sm:p-10 rounded-3xl border border-[#EFE9DD] shadow-xs">
-            <div className="lg:col-span-5 lg:sticky lg:top-28">
-              <AboutGallery
-                images={aboutImages}
-                alt={settings?.aboutUs?.title || 'Labdhi Herbs Ayurvedic Formulations'}
-                badgeTitle={settings?.aboutUs?.badgeTitle || 'Surat Heritage'}
-              />
-            </div>
-
-            <div className="lg:col-span-7 space-y-4">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1F3A2E]/10 text-[#1F3A2E] text-[11px] font-bold uppercase tracking-wider">
-                <Leaf className="w-3.5 h-3.5 text-[#B58A5A]" />
-                <span>{settings?.aboutUs?.badgeTitle || 'Surat Heritage'}</span>
-              </span>
-
-              <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1A201C] leading-tight">
-                {settings?.aboutUs?.title || 'Rooted in Pure Botanical Wisdom'}
-              </h2>
-
-              {settings?.aboutUs?.content ? (
-                <div
-                  className="prose prose-sm sm:prose-base max-w-none text-slate-600 prose-headings:font-serif prose-headings:text-[#1A201C] prose-a:text-[#1F3A2E]"
-                  dangerouslySetInnerHTML={{ __html: settings.aboutUs.content }}
+          <section className="bg-white p-6 sm:p-10 rounded-3xl border border-[#EFE9DD] shadow-xs space-y-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+              <div className="lg:col-span-6">
+                <AboutGallery
+                  images={aboutImages}
+                  alt={settings?.aboutUs?.title || 'Labdhi Herbs Ayurvedic Formulations'}
+                  badgeTitle={settings?.aboutUs?.badgeTitle || 'Surat Heritage'}
                 />
-              ) : (
-                <div className="space-y-3 text-xs sm:text-sm text-slate-600 font-light leading-relaxed">
-                  <p>{settings?.aboutUs?.subtitle}</p>
-                  <p>{settings?.aboutUs?.description}</p>
-                </div>
-              )}
+              </div>
+
+              <div className="lg:col-span-6 space-y-5">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1F3A2E]/10 text-[#1F3A2E] text-[11px] font-bold uppercase tracking-wider">
+                  <Leaf className="w-3.5 h-3.5 text-[#B58A5A]" />
+                  <span>{settings?.aboutUs?.badgeTitle || 'Surat Heritage'}</span>
+                </span>
+
+                <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1A201C] leading-tight">
+                  {settings?.aboutUs?.title || 'Rooted in Pure Botanical Wisdom'}
+                </h2>
+
+                {settings?.aboutUs?.subtitle && (
+                  <p className="text-sm sm:text-base text-slate-700 font-light leading-relaxed">
+                    {settings.aboutUs.subtitle}
+                  </p>
+                )}
+
+                {settings?.aboutUs?.description && (
+                  <p className="text-xs sm:text-sm text-slate-600 font-light leading-relaxed">
+                    {settings.aboutUs.description}
+                  </p>
+                )}
+
+                {aboutHighlights.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    {aboutHighlights.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-[#F8F6F0] border border-[#EFE9DD]"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#1F3A2E] shrink-0" />
+                        <span className="text-xs font-semibold text-[#1A201C]">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {settings?.aboutUs?.badgeText && (
+                  <p className="flex items-start gap-2 text-xs text-[#71846C] font-medium">
+                    <MapPin className="w-4 h-4 text-[#B58A5A] shrink-0 mt-px" />
+                    <span>{settings.aboutUs.badgeText}</span>
+                  </p>
+                )}
+              </div>
             </div>
+
+            {aboutStoryHtml && (
+              <div className="border-t border-[#EFE9DD] pt-10">
+                <div className="max-w-3xl mx-auto space-y-5">
+                  <div className="flex items-center gap-3">
+                    <span className="h-px flex-1 bg-[#EFE9DD]" />
+                    <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#71846C]">
+                      <Sparkles className="w-3.5 h-3.5 text-[#B58A5A]" />
+                      Our Story
+                    </span>
+                    <span className="h-px flex-1 bg-[#EFE9DD]" />
+                  </div>
+                  <div
+                    className="prose prose-sm sm:prose-base max-w-none text-slate-600 prose-p:my-3 prose-headings:font-serif prose-headings:text-[#1A201C] prose-a:text-[#1F3A2E] prose-strong:text-[#1A201C]"
+                    dangerouslySetInnerHTML={{ __html: aboutStoryHtml }}
+                  />
+                </div>
+              </div>
+            )}
           </section>
 
           {/* Section 02: Founding Mission & Transparency Promise */}
