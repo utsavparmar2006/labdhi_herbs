@@ -7,6 +7,7 @@ import { BLOG_POSTS } from '../services/mockData';
 import { getBlogPosts } from '../services/api';
 import { BlogPost } from '../types';
 import { Calendar, Clock, ArrowRight, BookOpen } from 'lucide-react';
+import OptimizedImage from './OptimizedImage';
 
 export default function BlogSection() {
   const [blogs, setBlogs] = useState<BlogPost[]>(BLOG_POSTS);
@@ -78,7 +79,9 @@ export default function BlogSection() {
           className="lg:col-span-7 group rounded-2xl bg-white border border-[#EFE9DD] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
         >
           <Link href="/blog" className="block relative h-72 overflow-hidden bg-slate-100">
-            <img
+            <OptimizedImage
+              maxWidth={1200}
+              sizes="(min-width: 1024px) 700px, 100vw"
               src={featuredPost.image}
               alt={featuredPost.title}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -128,7 +131,9 @@ export default function BlogSection() {
               className="group p-4 sm:p-5 rounded-2xl bg-white border border-[#EFE9DD] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col sm:flex-row gap-4"
             >
               <div className="w-full sm:w-28 h-28 rounded-xl overflow-hidden shrink-0 bg-slate-100 relative">
-                <img
+                <OptimizedImage
+                  maxWidth={828}
+                  sizes="(min-width: 640px) 112px, 100vw"
                   src={post.image}
                   alt={post.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

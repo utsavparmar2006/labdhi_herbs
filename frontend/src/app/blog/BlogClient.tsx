@@ -22,6 +22,8 @@ import { useCart } from '../../context/CartContext';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { ChevronRight, ChevronDown, Leaf, Search, Mail, Calendar, Clock, X, ArrowRight, Maximize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import OptimizedImage from '../../components/OptimizedImage';
+import { optimizedImageUrl } from '../../utils/media';
 
 export default function BlogClient() {
   const { cartCount, openCart, addToCart: handleAddToCart } = useCart();
@@ -399,11 +401,14 @@ export default function BlogClient() {
                     {/* Ambient glow matching the article image colors */}
                     <div
                       className="absolute inset-0 bg-cover bg-center blur-2xl opacity-20 scale-110 pointer-events-none"
-                      style={{ backgroundImage: `url(${selectedArticle.image})` }}
+                      style={{ backgroundImage: `url(${optimizedImageUrl(selectedArticle.image, 256)})` }}
                     />
-                    <img
+                    <OptimizedImage
                       src={selectedArticle.image}
                       alt={selectedArticle.title}
+                      maxWidth={1920}
+                      sizes="(min-width: 1024px) 900px, 100vw"
+                      loading="eager"
                       className="relative z-10 w-full h-auto max-h-[500px] object-contain rounded-xl shadow-xs transition-transform duration-300 cursor-zoom-in"
                       onClick={() => setFullScreenImage(selectedArticle.image)}
                     />
@@ -476,9 +481,11 @@ export default function BlogClient() {
                   <X className="w-5 h-5" />
                   <span className="hidden sm:inline">Close</span>
                 </button>
-                <img
+                <OptimizedImage
                   src={fullScreenImage}
                   alt="Full Article Image"
+                  maxWidth={1920}
+                  loading="eager"
                   className="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl border border-white/10"
                 />
               </motion.div>

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { getCategories } from '../services/api';
 import { MainCategory } from '../types';
 import { ArrowRight } from 'lucide-react';
+import { optimizedImageUrl } from '../utils/media';
 
 interface CategoryGridProps {
   onSelectCategory?: (categorySlug: string) => void;
@@ -95,7 +96,7 @@ export default function CategoryGrid({ onSelectCategory }: CategoryGridProps) {
                 {/* Background Image with Zoom effect */}
                 <div
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                  style={{ backgroundImage: `url(${cat.image || 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800'})` }}
+                  style={{ backgroundImage: `url(${optimizedImageUrl(cat.image || 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800', 828)})` }}
                 />
 
                 {/* Gradient Overlay */}

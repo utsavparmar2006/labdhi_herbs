@@ -11,6 +11,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { uploadImageFile } from '../../../services/api';
+import { resolveMediaUrl } from '../../../utils/media';
 
 interface ImageFolderPickerProps {
   value: string;
@@ -257,7 +258,7 @@ export default function ImageFolderPicker({
         <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-[#EFE9DD] shadow-xs">
           <div className="w-16 h-14 rounded-xl overflow-hidden border border-[#EFE9DD] bg-slate-100 shrink-0 relative">
             <img
-              src={value.startsWith('http') ? value : `http://localhost:5000${value}`}
+              src={resolveMediaUrl(value)}
               alt="preview"
               className="w-full h-full object-cover"
               onError={(e) => {

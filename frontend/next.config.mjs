@@ -10,6 +10,9 @@ const nextConfig = {
 
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Uploaded media filenames are unique per upload, so resized copies can be cached long
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    // Keep in sync with OPTIMIZABLE_REMOTES in src/utils/media.ts
     remotePatterns: [
       {
         protocol: 'http',
@@ -20,6 +23,11 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'labdhiherbs.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.labdhiherbs.com',
         pathname: '/**',
       },
       {
@@ -56,6 +64,17 @@ const nextConfig = {
       process.env.NODE_ENV === 'production'
         ? { exclude: ['error', 'warn'] }
         : false,
+  },
+
+  async headers() {
+    // Files in /public keep fixed names, so allow a day of caching and background refresh for a week
+    const publicAssetCache = [
+      { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
+    ];
+    return [
+      { source: '/videos/:path*', headers: publicAssetCache },
+      { source: '/:file([^/]+\\.(?:png|jpg|jpeg|webp|ico))', headers: publicAssetCache },
+    ];
   },
 
   async redirects() {

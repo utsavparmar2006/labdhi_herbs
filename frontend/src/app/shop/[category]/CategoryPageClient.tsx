@@ -14,6 +14,7 @@ import { useCart } from '../../../context/CartContext';
 import { useSiteSettings } from '../../../context/SiteSettingsContext';
 import { ArrowLeft, ArrowRight, Layers } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { optimizedImageUrl } from '../../../utils/media';
 
 interface Props {
   mainCategory: MainCategory;
@@ -123,7 +124,7 @@ export default function CategoryPageClient({ mainCategory }: Props) {
                     {/* Background Image with hover zoom */}
                     <div
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: `url(${cardImage})` }}
+                      style={{ backgroundImage: `url(${optimizedImageUrl(cardImage, 828)})` }}
                     />
 
                     {/* Gradient Overlay */}

@@ -148,24 +148,37 @@ export async function checkBackendHealth(): Promise<HealthResponse> {
   }
 }
 
+// Header and VideoHero both request this on mount; share one in-flight request
+let pendingHomePageConfigPromise: Promise<HomePageConfigData | null> | null = null;
+
 /**
  * Fetch Home Page Configuration (Hero Line / Announcement Bar & Hero Section)
  */
 export async function getHomePageConfig(): Promise<HomePageConfigData | null> {
-  try {
-    const res = await fetch(`${API_BASE_URL}/v1/homepage-config`, {
-      next: { revalidate: 120 },
-    });
-
-    if (!res.ok) {
-      return null;
-    }
-
-    const data = await res.json();
-    return data.success ? data.data : null;
-  } catch (e) {
-    return null;
+  if (pendingHomePageConfigPromise) {
+    return pendingHomePageConfigPromise;
   }
+
+  pendingHomePageConfigPromise = (async () => {
+    try {
+      const res = await fetch(`${API_BASE_URL}/v1/homepage-config`, {
+        next: { revalidate: 120 },
+      });
+
+      if (!res.ok) {
+        return null;
+      }
+
+      const data = await res.json();
+      return data.success ? data.data : null;
+    } catch (e) {
+      return null;
+    } finally {
+      pendingHomePageConfigPromise = null;
+    }
+  })();
+
+  return pendingHomePageConfigPromise;
 }
 
 /**

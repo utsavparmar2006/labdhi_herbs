@@ -7,6 +7,7 @@ import { getProducts } from '../services/api';
 import { Product } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
 import { Leaf, ArrowRight } from 'lucide-react';
+import OptimizedImage from './OptimizedImage';
 
 interface FeaturedProductsProps {
   onAddToCart: (product: Product) => void;
@@ -167,9 +168,11 @@ function ProductImageCard({ product }: { product: Product }) {
     <Link href={`/product/${product.id}`} className="block group">
       <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-[#EFE9DD] bg-white transition-all duration-500 cursor-pointer">
         {/* Full Image */}
-        <img
+        <OptimizedImage
           src={product.image}
           alt={product.name}
+          maxWidth={828}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
 

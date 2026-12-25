@@ -30,6 +30,8 @@ import { AnnouncementBarConfig } from '../types';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { useCart } from '../context/CartContext';
 import WebsiteLanguageTranslator from './WebsiteLanguageTranslator';
+import OptimizedImage from './OptimizedImage';
+import { resolveMediaUrl } from '../utils/media';
 
 interface HeaderProps {
   cartCount?: number;
@@ -294,11 +296,12 @@ export default function Header({
           {/* Brand Logo - Crisp, perfectly balanced */}
           <Link href="/" className="flex items-center group shrink-0">
             {(darkLogo || lightLogo) ? (
-              <img
-                src={(darkLogo || lightLogo)!.startsWith('http') 
-                  ? (darkLogo || lightLogo)! 
-                  : `http://localhost:5000${darkLogo || lightLogo}`}
+              <OptimizedImage
+                src={resolveMediaUrl(darkLogo || lightLogo)}
                 alt="Labdhi Herbs Logo"
+                maxWidth={384}
+                sizes="200px"
+                loading="eager"
                 className="h-9 sm:h-11 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             ) : (

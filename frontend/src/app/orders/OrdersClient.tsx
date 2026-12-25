@@ -38,6 +38,7 @@ import {
   Printer
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import OptimizedImage from '../../components/OptimizedImage';
 
 export default function OrdersClient() {
   const router = useRouter();
@@ -512,7 +513,9 @@ export default function OrdersClient() {
                                   {/* Item Image */}
                                   <div className="w-14 h-14 rounded-2xl bg-[#F8F6F0] border border-[#EFE9DD] overflow-hidden shrink-0 flex items-center justify-center">
                                     {item.product.image ? (
-                                      <img
+                                      <OptimizedImage
+                                        maxWidth={256}
+                                        sizes="56px"
                                         src={item.product.image}
                                         alt={item.product.name}
                                         className="w-full h-full object-cover"

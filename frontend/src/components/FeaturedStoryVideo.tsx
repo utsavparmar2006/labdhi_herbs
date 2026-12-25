@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SuccessStory } from '../types';
+import OptimizedImage from './OptimizedImage';
 
 interface FeaturedStoryVideoProps {
   story?: SuccessStory | null;
@@ -52,7 +53,7 @@ export default function FeaturedStoryVideo({
   // Build the full ordered video list: primary + additionalVideos for current story
   const allVideos: VideoEntry[] = [];
 
-  const primaryUrl = story?.videoUrl || '/videos/Create_a_premium_cinematic_bra.mp4';
+  const primaryUrl = story?.videoUrl || '';
   const primaryPoster =
     story?.videoPoster ||
     story?.beforeImage ||
@@ -396,7 +397,9 @@ export default function FeaturedStoryVideo({
                     : 'border-white/10 hover:border-white/40 opacity-60 hover:opacity-100'
                 }`}
               >
-                <img
+                <OptimizedImage
+                  maxWidth={256}
+                  sizes="96px"
                   src={vid.poster}
                   alt={vid.label}
                   className="w-full h-full object-cover"

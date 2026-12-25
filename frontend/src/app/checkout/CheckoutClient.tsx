@@ -43,6 +43,7 @@ import {
   LogIn,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import OptimizedImage from '../../components/OptimizedImage';
 
 const INDIAN_STATES = [
   'Andhra Pradesh',
@@ -1334,7 +1335,9 @@ export default function CheckoutClient() {
                   {items.map(({ product, quantity }) => (
                     <div key={product.id} className="flex items-center gap-3.5 text-xs">
                       <div className="relative w-12 h-12 rounded-xl bg-slate-100 overflow-hidden shrink-0 border border-[#EFE9DD]">
-                        <img
+                        <OptimizedImage
+                          maxWidth={256}
+                          sizes="48px"
                           src={product.image}
                           alt={product.name}
                           className="w-full h-full object-cover"

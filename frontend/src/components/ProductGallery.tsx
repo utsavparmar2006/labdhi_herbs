@@ -15,6 +15,7 @@ import {
   Image as ImageIcon,
 } from 'lucide-react';
 import { isYouTubeUrl, formatYouTubeEmbedUrl } from '../utils/youtube';
+import OptimizedImage from './OptimizedImage';
 
 interface ProductGalleryProps {
   images: string[];
@@ -272,9 +273,11 @@ export default function ProductGallery({
               className="w-full h-full relative cursor-zoom-in"
               title="Click to view full screen"
             >
-              <img
+              <OptimizedImage
                 src={currentMedia.url}
                 alt={`${productName} - Photo ${currentIndex + 1} of ${totalSlides}`}
+                maxWidth={1200}
+                sizes="(min-width: 1024px) 600px, 100vw"
                 loading="eager"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src =
@@ -384,9 +387,11 @@ export default function ProductGallery({
                   }`}
                   title="Watch Video Slide"
                 >
-                  <img
+                  <OptimizedImage
                     src={galleryImages[0]}
                     alt="Video thumbnail"
+                    maxWidth={256}
+                    sizes="72px"
                     className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-110 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-black/40" />
@@ -411,9 +416,11 @@ export default function ProductGallery({
                     : 'border-[#EFE9DD] opacity-70 hover:opacity-100'
                 }`}
               >
-                <img
+                <OptimizedImage
                   src={item.url}
                   alt={`${productName} thumbnail ${idx + 1}`}
+                  maxWidth={256}
+                  sizes="72px"
                   className="w-full h-full object-cover group-hover/thumb:scale-105 transition-transform"
                 />
               </button>
@@ -570,9 +577,11 @@ export default function ProductGallery({
                                 : 'border-white/20 opacity-60 hover:opacity-100'
                             }`}
                           >
-                            <img
+                            <OptimizedImage
                               src={galleryImages[0]}
                               alt="Video slide"
+                              maxWidth={256}
+                              sizes="64px"
                               className="w-full h-full object-cover opacity-40"
                             />
                             <PlayCircle className="w-6 h-6 text-[#D4A373] absolute z-10" />
@@ -594,9 +603,11 @@ export default function ProductGallery({
                               : 'border-white/20 opacity-50 hover:opacity-100'
                           }`}
                         >
-                          <img
+                          <OptimizedImage
                             src={item.url}
                             alt={`Full view thumbnail ${idx + 1}`}
+                            maxWidth={256}
+                            sizes="64px"
                             className="w-full h-full object-cover"
                           />
                         </button>

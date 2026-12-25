@@ -12,6 +12,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { uploadVideoFile } from '../../../services/api';
+import { resolveMediaUrl } from '../../../utils/media';
 
 interface VideoFolderPickerProps {
   value: string;
@@ -294,7 +295,7 @@ export default function VideoFolderPicker({
           {/* Interactive Player Preview */}
           <div className="rounded-xl overflow-hidden bg-black/90 max-h-56 flex items-center justify-center">
             <video
-              src={value.startsWith('http') ? value : `http://localhost:5000${value}`}
+              src={resolveMediaUrl(value)}
               controls
               playsInline
               className="w-full max-h-56 object-contain rounded-xl"

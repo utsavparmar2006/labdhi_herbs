@@ -30,6 +30,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import OptimizedImage from '../../../../components/OptimizedImage';
 
 interface Props {
   mainCategory: MainCategory;
@@ -283,9 +284,11 @@ export default function SubCategoryProductsClient({ mainCategory, subCategory }:
                         href={`/product/${product.id}`}
                         className="block relative aspect-square bg-[#F8F6F0] overflow-hidden cursor-pointer"
                       >
-                        <img
+                        <OptimizedImage
                           src={product.image}
                           alt={product.name}
+                          maxWidth={828}
+                          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
 

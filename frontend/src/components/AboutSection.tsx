@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { CheckCircle2, ShieldCheck } from 'lucide-react';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import OptimizedImage from './OptimizedImage';
 
 export default function AboutSection() {
   const { settings } = useSiteSettings();
@@ -59,7 +60,9 @@ export default function AboutSection() {
             className="lg:col-span-6 relative"
           >
             <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border border-white/40">
-              <img
+              <OptimizedImage
+                maxWidth={1200}
+                sizes="(min-width: 1024px) 600px, 100vw"
                 src={image}
                 alt={title}
                 loading="lazy"

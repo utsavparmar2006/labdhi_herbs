@@ -13,6 +13,7 @@ import Footer from '../../components/Footer';
 import { Product } from '../../types';
 import { useCart } from '../../context/CartContext';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
+import OptimizedImage from '../../components/OptimizedImage';
 import {
   ChevronRight,
   Leaf,
@@ -84,7 +85,9 @@ export default function AboutClient() {
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white p-6 sm:p-10 rounded-3xl border border-[#EFE9DD] shadow-xs">
             <div className="lg:col-span-5">
               <div className="rounded-2xl overflow-hidden border border-[#EFE9DD] shadow-md">
-                <img
+                <OptimizedImage
+                  maxWidth={1080}
+                  sizes="(min-width: 1024px) 500px, 100vw"
                   src={
                     settings?.aboutUs?.image ||
                     'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1000'

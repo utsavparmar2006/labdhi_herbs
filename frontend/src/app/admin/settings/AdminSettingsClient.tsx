@@ -6,6 +6,7 @@ import AdminSidebar from '../components/AdminSidebar';
 import AdminHeader from '../components/AdminHeader';
 import RichEditor from '../components/RichEditor';
 import ImageFolderPicker from '../components/ImageFolderPicker';
+import { resolveMediaUrl } from '../../../utils/media';
 import {
   Settings,
   User,
@@ -429,7 +430,7 @@ function ImageUpload({
         {value && (
           <div className="w-16 h-16 rounded-xl border border-[#EFE9DD] overflow-hidden bg-[#F8F6F0] flex-shrink-0">
             <img
-              src={value.startsWith('http') ? value : `http://localhost:5000${value}`}
+              src={resolveMediaUrl(value)}
               alt="preview"
               className="w-full h-full object-contain"
             />
@@ -604,9 +605,7 @@ function BannerCard({
   onDelete: (i: number) => void;
 }) {
   const imgSrc = banner.image
-    ? banner.image.startsWith('http')
-      ? banner.image
-      : `http://localhost:5000${banner.image}`
+    ? resolveMediaUrl(banner.image)
     : '';
 
   return (
@@ -1490,7 +1489,7 @@ export default function AdminSettingsClient() {
                   <div className="w-20 h-20 rounded-2xl bg-[#1F3A2E]/10 border-2 border-[#EFE9DD] overflow-hidden flex items-center justify-center">
                     {settings.profile.profileImage ? (
                       <img
-                        src={settings.profile.profileImage.startsWith('http') ? settings.profile.profileImage : `http://localhost:5000${settings.profile.profileImage}`}
+                        src={resolveMediaUrl(settings.profile.profileImage)}
                         alt="Profile"
                         className="w-full h-full object-cover"
                       />

@@ -36,6 +36,7 @@ import {
   X,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import OptimizedImage from '../../components/OptimizedImage';
 
 export default function TrackOrderClient() {
   const router = useRouter();
@@ -539,7 +540,9 @@ export default function TrackOrderClient() {
                           </td>
                           <td className="py-3">
                             <div className="flex items-center gap-3">
-                              <img
+                              <OptimizedImage
+                                maxWidth={256}
+                                sizes="48px"
                                 src={item.product?.image}
                                 alt={item.product?.name}
                                 className="w-12 h-12 rounded-xl object-cover border border-[#EFE9DD] bg-slate-50"

@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import OptimizedImage from './OptimizedImage';
+import { resolveMediaUrl } from '../utils/media';
 
 const slideVariants = {
   enter: (direction: number) => ({
@@ -65,9 +67,7 @@ export default function PromoBannerCarousel() {
   if (total === 0) return null;
 
   const currentBanner = activeBanners[currentIndex];
-  const imgSrc = currentBanner.image.startsWith('http')
-    ? currentBanner.image
-    : `http://localhost:5000${currentBanner.image}`;
+  const imgSrc = resolveMediaUrl(currentBanner.image);
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -103,9 +103,11 @@ export default function PromoBannerCarousel() {
               href={currentBanner.link || '/shop'}
               className="block w-full h-full relative group/slide"
             >
-              <img
+              <OptimizedImage
                 src={imgSrc}
                 alt={currentBanner.title || 'Promotional Banner'}
+                maxWidth={1920}
+                sizes="(min-width: 1280px) 1248px, 100vw"
                 className="w-full h-full object-cover object-center pointer-events-none transition-transform duration-700 group-hover/slide:scale-[1.01]"
               />
             </Link>

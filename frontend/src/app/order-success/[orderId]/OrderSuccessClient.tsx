@@ -24,6 +24,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import OptimizedImage from '../../../components/OptimizedImage';
 
 interface OrderSuccessClientProps {
   orderId: string;
@@ -309,7 +310,9 @@ export default function OrderSuccessClient({ orderId }: OrderSuccessClientProps)
                   className="flex items-center justify-between p-3 rounded-2xl bg-[#F8F6F0] border border-[#EFE9DD] text-xs gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <img
+                    <OptimizedImage
+                      maxWidth={256}
+                      sizes="48px"
                       src={item.product?.image}
                       alt={item.product?.name}
                       className="w-12 h-12 rounded-xl object-cover bg-white border border-[#EFE9DD] shrink-0"

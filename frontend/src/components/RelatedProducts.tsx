@@ -5,6 +5,7 @@ import { Product } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
 import Link from 'next/link';
 import { Star, ShoppingBag, Leaf } from 'lucide-react';
+import OptimizedImage from './OptimizedImage';
 
 interface RelatedProductsProps {
   currentProductId: string;
@@ -59,7 +60,9 @@ export default function RelatedProducts({
               href={`/product/${product.id}`}
               className="block relative aspect-square bg-[#F8F6F0] overflow-hidden cursor-pointer"
             >
-              <img
+              <OptimizedImage
+                maxWidth={640}
+                sizes="(min-width: 1024px) 300px, 50vw"
                 src={product.image}
                 alt={product.name}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

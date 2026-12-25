@@ -3,6 +3,7 @@
 import { MAIN_CATEGORIES } from '../services/mockData';
 import { ArrowRight, CheckCircle2, Layers, Sparkles, Filter } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { optimizedImageUrl } from '../utils/media';
 
 interface CategoryPillsProps {
   selectedMainCategory: string;
@@ -69,7 +70,7 @@ export default function CategoryPills({
               {/* Background Image with Zoom */}
               <div
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                style={{ backgroundImage: `url(${mainCat.image})` }}
+                style={{ backgroundImage: `url(${optimizedImageUrl(mainCat.image, 828)})` }}
               />
 
               {/* Gradient Dark Overlay */}

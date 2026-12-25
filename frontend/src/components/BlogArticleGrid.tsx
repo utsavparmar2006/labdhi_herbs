@@ -4,6 +4,7 @@ import { BlogPost } from '../types';
 import { Calendar, Clock, ArrowRight, Leaf, BookOpen, Check, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInfiniteScroll } from '../hooks/useInfiniteScroll';
+import OptimizedImage from './OptimizedImage';
 
 interface BlogArticleGridProps {
   selectedCategory: string;
@@ -105,7 +106,9 @@ export default function BlogArticleGrid({
                 className="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer border border-[#EFE9DD] min-h-[380px] sm:min-h-[420px] bg-black select-none"
               >
                 {/* Full Card Background Image (Always Visible) */}
-                <img
+                <OptimizedImage
+                  maxWidth={828}
+                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                   src={post.image}
                   alt={post.title}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 group-hover:opacity-95"

@@ -16,6 +16,7 @@ import { MainCategory } from '../../types';
 import { useCart } from '../../context/CartContext';
 import { ArrowRight, CheckCircle2, Layers } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { optimizedImageUrl } from '../../utils/media';
 
 export default function ShopClient() {
   const router = useRouter();
@@ -127,7 +128,7 @@ export default function ShopClient() {
                     {/* Background Image */}
                     <div
                       className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: `url(${mainCat.image})` }}
+                      style={{ backgroundImage: `url(${optimizedImageUrl(mainCat.image, 828)})` }}
                     />
 
                     {/* Gradient Overlay */}

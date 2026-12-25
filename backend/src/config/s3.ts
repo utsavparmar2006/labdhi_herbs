@@ -84,6 +84,8 @@ export async function uploadToS3(params: {
       Key: key,
       Body: body,
       ContentType: params.mimetype,
+      // Filenames carry a unique timestamp suffix, so objects never change in place
+      CacheControl: 'public, max-age=31536000, immutable',
     },
     queueSize: 4,
     partSize: 1024 * 1024 * 5, // 5MB part size for multipart upload
@@ -129,6 +131,40 @@ export async function deleteFromS3(key: string): Promise<boolean> {
     console.error('Failed to delete S3 file:', error);
     return false;
   }
+}
+
+/**
+ * Lists every object under a prefix (follows S3 pagination beyond 1000 keys)
+ */
+export async function listAllS3Objects(
+  prefix: string = 'uploads/'
+): Promise<Array<{ key: string; size: number; lastModified: Date }>> {
+  if (!isS3Configured()) return [];
+
+  const config = getS3Config();
+  const objects: Array<{ key: string; size: number; lastModified: Date }> = [];
+  let continuationToken: string | undefined;
+
+  do {
+    const response = await getS3Client().send(
+      new ListObjectsV2Command({
+        Bucket: config.bucketName,
+        Prefix: prefix,
+        ContinuationToken: continuationToken,
+      })
+    );
+    for (const item of response.Contents || []) {
+      if (!item.Key || item.Key.endsWith('/')) continue;
+      objects.push({
+        key: item.Key,
+        size: item.Size || 0,
+        lastModified: item.LastModified || new Date(),
+      });
+    }
+    continuationToken = response.IsTruncated ? response.NextContinuationToken : undefined;
+  } while (continuationToken);
+
+  return objects;
 }
 
 /**

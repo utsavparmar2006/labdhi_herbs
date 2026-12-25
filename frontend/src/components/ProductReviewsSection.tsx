@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import WriteReviewModal from './WriteReviewModal';
 import { useInfiniteScroll } from '../hooks/useInfiniteScroll';
+import OptimizedImage from './OptimizedImage';
 
 interface ReviewItem {
   _id: string;
@@ -355,7 +356,9 @@ export default function ProductReviewsSection({
                   onClick={() => setActivePhoto(photo)}
                   className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border border-[#EFE9DD] shrink-0 group focus:outline-none focus:ring-2 focus:ring-[#14261E] cursor-pointer shadow-2xs"
                 >
-                  <img
+                  <OptimizedImage
+                    maxWidth={256}
+                    sizes="96px"
                     src={photo.url}
                     alt={`Customer review by ${photo.reviewerName}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -591,7 +594,9 @@ export default function ProductReviewsSection({
                                 }
                                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-[#EFE9DD] hover:scale-105 transition-transform cursor-pointer shadow-2xs"
                               >
-                                <img
+                                <OptimizedImage
+                                  maxWidth={256}
+                                  sizes="80px"
                                   src={imgUrl}
                                   alt={`Photo by ${rev.name}`}
                                   className="w-full h-full object-cover"
@@ -734,7 +739,10 @@ export default function ProductReviewsSection({
               <div className="grid grid-cols-1 md:grid-cols-2">
                 {/* Photo View */}
                 <div className="bg-black/40 flex items-center justify-center min-h-[300px] max-h-[500px]">
-                  <img
+                  <OptimizedImage
+                    maxWidth={1200}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    loading="eager"
                     src={activePhoto.url}
                     alt="Customer photo"
                     className="w-full h-full object-contain"

@@ -12,6 +12,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { formatYouTubeEmbedUrl, extractYouTubeVideoId, isYouTubeUrl } from '../utils/youtube';
 import FormattedDescription from './FormattedDescription';
+import { resolveMediaUrl } from '../utils/media';
 
 interface ProductTabsProps {
   description: string;
@@ -37,7 +38,7 @@ export default function ProductTabs({
   const youtubeVideoId = isYouTube ? extractYouTubeVideoId(howToUseVideoUrl!) : null;
   const youtubeDirectLink = youtubeVideoId ? `https://www.youtube.com/watch?v=${youtubeVideoId}` : null;
   const directVideoSrc = hasVideo && !isYouTube
-    ? (howToUseVideoUrl!.startsWith('http') ? howToUseVideoUrl! : `http://localhost:5000${howToUseVideoUrl!}`)
+    ? resolveMediaUrl(howToUseVideoUrl)
     : null;
 
   const toggleMobile = (section: string) => {

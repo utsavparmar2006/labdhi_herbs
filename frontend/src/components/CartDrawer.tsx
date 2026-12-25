@@ -5,6 +5,7 @@ import { CartItem } from '../types';
 import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { X, Trash2, ShoppingBag, ArrowRight, ShieldCheck } from 'lucide-react';
+import OptimizedImage from './OptimizedImage';
 
 interface CartDrawerProps {
   isOpen?: boolean;
@@ -91,7 +92,9 @@ export default function CartDrawer({
                   key={product.id}
                   className="p-4 rounded-2xl bg-white border border-[#EFE9DD] flex gap-4 items-center shadow-xs"
                 >
-                  <img
+                  <OptimizedImage
+                    maxWidth={256}
+                    sizes="64px"
                     src={product.image}
                     alt={product.name}
                     className="w-16 h-16 rounded-xl object-cover bg-slate-100 shrink-0"

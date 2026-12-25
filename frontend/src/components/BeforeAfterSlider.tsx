@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { Sparkles, SlidersHorizontal, Leaf, CheckCircle2 } from 'lucide-react';
+import OptimizedImage from './OptimizedImage';
 
 interface BeforeAfterSliderProps {
   beforeImage?: string;
@@ -100,7 +101,9 @@ export default function BeforeAfterSlider({
         className="relative w-full aspect-[16/10] sm:aspect-[21/9] rounded-2xl overflow-hidden select-none cursor-ew-resize border border-[#EFE9DD] shadow-lg bg-[#14261E]"
       >
         {/* After Image (Full Background) */}
-        <img
+        <OptimizedImage
+          maxWidth={1920}
+          sizes="(min-width: 1280px) 1248px, 100vw"
           src={afterImage}
           alt="After Treatment Transformation"
           className="absolute inset-0 w-full h-full object-cover"
@@ -116,7 +119,9 @@ export default function BeforeAfterSlider({
           style={{ width: `${sliderPosition}%` }}
           className="absolute top-0 bottom-0 left-0 overflow-hidden z-10 border-r-2 border-white shadow-2xl transition-none"
         >
-          <img
+          <OptimizedImage
+            maxWidth={1920}
+            sizes="(min-width: 1280px) 1248px, 100vw"
             src={beforeImage}
             alt="Before Treatment Initial State"
             className="absolute top-0 left-0 max-w-none h-full object-cover"

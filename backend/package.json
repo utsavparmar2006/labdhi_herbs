@@ -10,6 +10,7 @@
     "seed:order-manager": "tsx src/scripts/seedOrderManager.ts",
     "s3:sync": "tsx src/scripts/migrateUploadsToS3.ts",
     "media:compress": "tsx src/scripts/compressExistingMedia.ts",
+    "media:cleanup": "tsx src/scripts/cleanupUnusedMedia.ts",
     "start": "node dist/server.js"
   },
   "keywords": [],

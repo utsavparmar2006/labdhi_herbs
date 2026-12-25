@@ -5,6 +5,7 @@ import { getProducts } from '../services/api';
 import { Product } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
 import { Search, X, Star, ArrowRight } from 'lucide-react';
+import OptimizedImage from './OptimizedImage';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -133,7 +134,9 @@ export default function SearchModal({ isOpen, onClose, onSelectProduct }: Search
                   className="p-3 rounded-xl bg-white border border-[#EFE9DD] hover:border-[#1F3A2E] flex items-center justify-between cursor-pointer shadow-xs hover:shadow-md transition-all"
                 >
                   <div className="flex items-center gap-3">
-                    <img
+                    <OptimizedImage
+                      maxWidth={256}
+                      sizes="48px"
                       src={product.image}
                       alt={product.name}
                       className="w-12 h-12 rounded-lg object-cover bg-slate-100"

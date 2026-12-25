@@ -26,7 +26,7 @@ const DEFAULT_CONFIG = {
     primaryBtnLink: '/shop',
     secondaryBtnText: 'Watch Stories',
     secondaryBtnLink: '/gallery',
-    videoUrl: '/videos/Create_a_premium_cinematic_bra.mp4',
+    videoUrl: '',
     posterUrl:
       'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1920',
   },

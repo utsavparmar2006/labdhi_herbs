@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { BlogPost } from '../types';
 import { Calendar, Clock, ArrowUpRight, Leaf } from 'lucide-react';
 import { motion } from 'framer-motion';
+import OptimizedImage from './OptimizedImage';
 
 interface FeaturedBlogStoryProps {
   post: BlogPost;
@@ -16,7 +17,9 @@ export default function FeaturedBlogStory({ post }: FeaturedBlogStoryProps) {
         
         {/* Left Column: Cover Image (60% width on Desktop) */}
         <div className="lg:col-span-7 relative aspect-[16/10] bg-[#F8F6F0] overflow-hidden">
-          <img
+          <OptimizedImage
+            maxWidth={1200}
+            sizes="(min-width: 1024px) 700px, 100vw"
             src={post.image}
             alt={post.title}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

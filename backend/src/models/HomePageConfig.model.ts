@@ -57,7 +57,7 @@ const HomePageConfigSchema: Schema = new Schema(
       secondaryBtnLink: { type: String, default: '/gallery' },
       videoUrl: {
         type: String,
-        default: '/videos/Create_a_premium_cinematic_bra.mp4',
+        default: '',
       },
       posterUrl: {
         type: String,

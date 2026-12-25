@@ -3,10 +3,11 @@
 import { useState, useEffect } from 'react';
 import { getHomePageConfig } from '../services/api';
 import { HeroSectionConfig } from '../types';
+import { optimizedImageUrl, resolveMediaUrl } from '../utils/media';
 
 export default function VideoHero() {
   const [heroConfig, setHeroConfig] = useState<HeroSectionConfig>({
-    videoUrl: '/videos/Create_a_premium_cinematic_bra.mp4',
+    videoUrl: '',
   });
 
   useEffect(() => {
@@ -58,13 +59,15 @@ export default function VideoHero() {
         loop
         playsInline
         preload="metadata"
-        poster={heroConfig.posterUrl || 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1920'}
+        poster={optimizedImageUrl(heroConfig.posterUrl || 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1920', 1920)}
         className="absolute inset-0 w-full h-full object-cover"
       >
-        <source
-          src={heroConfig.videoUrl || '/videos/Create_a_premium_cinematic_bra.mp4'}
-          type="video/mp4"
-        />
+        {heroConfig.videoUrl && (
+          <source
+            src={resolveMediaUrl(heroConfig.videoUrl)}
+            type="video/mp4"
+          />
+        )}
       </video>
 
       {/* Subtle bottom edge gradient to seamlessly blend into next section */}

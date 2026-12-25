@@ -20,7 +20,7 @@ const INITIAL_STORIES = [
       'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800',
     afterImage:
       'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&q=80&w=800',
-    videoUrl: '/videos/Create_a_premium_cinematic_bra.mp4',
+    videoUrl: '',
     videoPoster:
       'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=1400',
     featured: true,

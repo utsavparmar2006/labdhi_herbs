@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { TESTIMONIALS } from '../services/mockData';
 import { Star, Quote, CheckCircle2, Image as ImageIcon, PlayCircle } from 'lucide-react';
+import OptimizedImage from './OptimizedImage';
 
 export default function TestimonialSection() {
   return (
@@ -32,7 +33,9 @@ export default function TestimonialSection() {
             viewport={{ once: true }}
             className="group relative h-64 rounded-2xl overflow-hidden border border-white/20 shadow-xl cursor-pointer"
           >
-            <img
+            <OptimizedImage
+              maxWidth={828}
+              sizes="(min-width: 768px) 50vw, 100vw"
               src="https://images.unsplash.com/photo-1512290900676-26c2a46486b6?auto=format&fit=crop&q=80&w=800"
               alt="Image Gallery Stories"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -58,7 +61,9 @@ export default function TestimonialSection() {
             transition={{ delay: 0.2 }}
             className="group relative h-64 rounded-2xl overflow-hidden border border-white/20 shadow-xl cursor-pointer"
           >
-            <img
+            <OptimizedImage
+              maxWidth={828}
+              sizes="(min-width: 768px) 50vw, 100vw"
               src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=800"
               alt="Video Gallery Stories"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

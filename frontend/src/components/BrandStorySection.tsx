@@ -2,6 +2,7 @@
 
 import { Leaf, MapPin } from 'lucide-react';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import OptimizedImage from './OptimizedImage';
 
 export default function BrandStorySection() {
   const { settings, profile } = useSiteSettings();
@@ -36,7 +37,9 @@ export default function BrandStorySection() {
         
         {/* Image Box */}
         <div className="lg:col-span-6 relative aspect-square rounded-2xl overflow-hidden bg-[#1F3A2E] border border-[#EFE9DD] shadow-md group">
-          <img
+          <OptimizedImage
+            maxWidth={1200}
+            sizes="(min-width: 1024px) 600px, 100vw"
             src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=1200"
             alt="Labdhi Herbs Surat Workshop"
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"

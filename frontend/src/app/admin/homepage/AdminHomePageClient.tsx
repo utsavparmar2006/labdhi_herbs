@@ -48,7 +48,7 @@ const DEFAULT_CONFIG: HomePageConfigData = {
     primaryBtnLink: '/shop',
     secondaryBtnText: 'Watch Stories',
     secondaryBtnLink: '/gallery',
-    videoUrl: '/videos/Create_a_premium_cinematic_bra.mp4',
+    videoUrl: '',
     posterUrl: '',
   },
 };

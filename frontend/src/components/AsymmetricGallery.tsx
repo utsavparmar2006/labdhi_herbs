@@ -44,6 +44,7 @@ const TRANSFORMATION_STORIES = [
 ];
 
 import { SuccessStory } from '../types';
+import OptimizedImage from './OptimizedImage';
 
 interface AsymmetricGalleryProps {
   stories?: SuccessStory[];
@@ -89,7 +90,9 @@ function TransformationSliderCard({
       className="group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer border border-[#EFE9DD] aspect-[4/3] bg-black select-none"
     >
       {/* Background AFTER Image */}
-      <img
+      <OptimizedImage
+        maxWidth={1200}
+        sizes="(min-width: 1024px) 600px, 100vw"
         src={afterImage}
         alt="After"
         className="absolute inset-0 w-full h-full object-cover"
@@ -103,7 +106,9 @@ function TransformationSliderCard({
         style={{ width: `${sliderPosition}%` }}
         className="absolute top-0 bottom-0 left-0 overflow-hidden z-10 border-r-2 border-white shadow-2xl transition-none"
       >
-        <img
+        <OptimizedImage
+          maxWidth={1200}
+          sizes="(min-width: 1024px) 600px, 100vw"
           src={beforeImage}
           alt="Before"
           className="absolute top-0 left-0 max-w-none h-full object-cover"
@@ -229,7 +234,10 @@ export default function AsymmetricGallery({ stories }: AsymmetricGalleryProps = 
               {/* Modal Side-by-Side Comparison */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-6 bg-black/50">
                 <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/20">
-                  <img
+                  <OptimizedImage
+                    maxWidth={1080}
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    loading="eager"
                     src={activeStories[lightboxIndex].beforeImage}
                     alt="Before"
                     className="w-full h-full object-cover"
@@ -240,7 +248,10 @@ export default function AsymmetricGallery({ stories }: AsymmetricGalleryProps = 
                 </div>
 
                 <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/20">
-                  <img
+                  <OptimizedImage
+                    maxWidth={1080}
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    loading="eager"
                     src={activeStories[lightboxIndex].afterImage}
                     alt="After"
                     className="w-full h-full object-cover"

@@ -1,6 +1,8 @@
 'use client';
 
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import { resolveMediaUrl } from '../utils/media';
+import OptimizedImage from './OptimizedImage';
 
 interface OriginalTransparentLogoProps {
   className?: string;
@@ -15,14 +17,14 @@ export default function OriginalTransparentLogo({
   const configuredLogo = settings.logoDark || settings.logoLight;
 
   if (configuredLogo) {
-    const src = configuredLogo.startsWith('http')
-      ? configuredLogo
-      : `http://localhost:5000${configuredLogo}`;
+    const src = resolveMediaUrl(configuredLogo);
 
     return (
-      <img
+      <OptimizedImage
         src={src}
         alt="Labdhi Herbs"
+        maxWidth={384}
+        sizes="200px"
         className={`${className} object-contain transition-transform duration-300`}
         style={{
           filter: isDarkBackground
@@ -36,11 +38,13 @@ export default function OriginalTransparentLogo({
   }
 
   return (
-    <img
+    <OptimizedImage
       src="/logo-transparent.png"
       alt="Labdhi Herbs"
       width={280}
       height={72}
+      maxWidth={640}
+      sizes="280px"
       className={`${className} object-contain transition-transform duration-300`}
       style={{
         filter: isDarkBackground

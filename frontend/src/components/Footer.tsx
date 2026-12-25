@@ -26,6 +26,8 @@ import {
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { checkSubscriberStatus, getCategories } from '../services/api';
 import { MainCategory } from '../types';
+import OptimizedImage from './OptimizedImage';
+import { resolveMediaUrl } from '../utils/media';
 
 export default function Footer() {
   const { settings, profile } = useSiteSettings();
@@ -410,9 +412,11 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-2 lg:col-span-1 space-y-4">
             <Link href="/" className="inline-block">
               {darkLogo ? (
-                <img
-                  src={darkLogo.startsWith('http') ? darkLogo : `http://localhost:5000${darkLogo}`}
+                <OptimizedImage
+                  src={resolveMediaUrl(darkLogo)}
                   alt="Labdhi Herbs"
+                  maxWidth={384}
+                  sizes="200px"
                   className="h-10 sm:h-12 w-auto object-contain"
                 />
               ) : (

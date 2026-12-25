@@ -13,6 +13,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { uploadImageFile } from '../../../services/api';
+import { resolveMediaUrl } from '../../../utils/media';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface MultiImageFolderPickerProps {
@@ -308,7 +309,7 @@ export default function MultiImageFolderPicker({
                 >
                   <div className="aspect-square relative overflow-hidden bg-slate-100">
                     <img
-                      src={imgUrl.startsWith('http') ? imgUrl : `http://localhost:5000${imgUrl}`}
+                      src={resolveMediaUrl(imgUrl)}
                       alt={`Product Photo ${idx + 1}`}
                       className="w-full h-full object-cover"
                       onError={(e) => {

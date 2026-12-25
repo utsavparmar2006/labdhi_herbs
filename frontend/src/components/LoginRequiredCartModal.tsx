@@ -4,6 +4,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Lock, LogIn, ArrowRight, X, ShoppingBag, Sparkles, CheckCircle2 } from 'lucide-react';
 import { Product } from '../types';
+import OptimizedImage from './OptimizedImage';
 
 interface LoginRequiredCartModalProps {
   isOpen: boolean;
@@ -75,7 +76,9 @@ export default function LoginRequiredCartModal({
             {pendingProduct?.product && (
               <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-[#EFE9DD] shadow-xs">
                 <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 shrink-0 border border-[#EFE9DD]">
-                  <img
+                  <OptimizedImage
+                    maxWidth={256}
+                    sizes="56px"
                     src={pendingProduct.product.image || 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=300'}
                     alt={pendingProduct.product.name}
                     className="w-full h-full object-cover"

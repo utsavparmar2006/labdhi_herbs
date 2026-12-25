@@ -5,6 +5,7 @@ import { Product } from '../types';
 import { useCurrency } from '../context/CurrencyContext';
 import { X, Star, ShoppingBag, Check, ShieldCheck, Leaf } from 'lucide-react';
 import { useState } from 'react';
+import OptimizedImage from './OptimizedImage';
 
 interface QuickViewModalProps {
   product: Product | null;
@@ -48,9 +49,12 @@ export default function QuickViewModal({ product, onClose, onAddToCart }: QuickV
           
           {/* Image */}
           <div className="relative aspect-square md:aspect-auto bg-slate-100 overflow-hidden">
-            <img
+            <OptimizedImage
               src={product.image}
               alt={product.name}
+              maxWidth={1080}
+              sizes="(min-width: 768px) 450px, 100vw"
+              loading="eager"
               className="w-full h-full object-cover"
             />
             {product.tag && (

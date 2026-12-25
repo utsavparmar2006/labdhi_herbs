@@ -67,8 +67,8 @@ const uploadReviewPhotos = multer({
 // Middleware to optimize review photos and serve /uploads/reviews URL correctly
 const fixReviewPhotosUrl = async (req: any, _res: any, next: any) => {
   if (req.files && Array.isArray(req.files)) {
-    try {
-      for (const file of req.files) {
+    for (const file of req.files) {
+      try {
         // Compress review photo without cropping (1200px max, quality 82)
         const opt = await optimizeImageFile(file.path, {
           maxWidth: 1200,
@@ -76,12 +76,13 @@ const fixReviewPhotosUrl = async (req: any, _res: any, next: any) => {
           quality: 82,
         });
         file.path = opt.optimizedPath;
-        file.filename = `reviews/${opt.filename}`;
+        file.filename = opt.filename;
         file.mimetype = opt.mimetype;
         file.size = opt.size;
+      } catch {
+        // Non-blocking fallback: keep the original upload
       }
-    } catch {
-      // Non-blocking fallback
+      file.filename = `reviews/${path.basename(file.filename)}`;
     }
   }
   next();

@@ -11,6 +11,7 @@ import CartDrawer from '../../components/CartDrawer';
 import AuthModal from '../../components/AuthModal';
 import SearchModal from '../../components/SearchModal';
 import Footer from '../../components/Footer';
+import OptimizedImage from '../../components/OptimizedImage';
 import { Product, SuccessStory, MainCategory } from '../../types';
 import { getSuccessStories, getCategories } from '../../services/api';
 import { useCart } from '../../context/CartContext';
@@ -331,7 +332,9 @@ export default function StoriesClient() {
                       }`}
                     >
                       <div className="w-full h-full rounded-full overflow-hidden bg-slate-900 border-2 border-white relative">
-                        <img
+                        <OptimizedImage
+                          maxWidth={256}
+                          sizes="96px"
                           src={imageSrc}
                           alt={cat.name}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
