@@ -13,7 +13,7 @@ import Footer from '../../components/Footer';
 import { Product } from '../../types';
 import { useCart } from '../../context/CartContext';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
-import OptimizedImage from '../../components/OptimizedImage';
+import AboutGallery from '../../components/AboutGallery';
 import {
   ChevronRight,
   Leaf,
@@ -38,6 +38,13 @@ export default function AboutClient() {
   const displayPhone = settings.supportPhone || profile.adminPhone || '+91 93283 49328';
   const displayEmail = settings.supportEmail || profile.adminEmail || 'support@labdhiherbs.com';
   const displayAddress = settings.address || profile.address || '40, Jay Ambe Society, Makkai Pool Rd, Adajan, Surat, Gujarat 395009';
+  const aboutImages =
+    settings?.aboutUs?.images && settings.aboutUs.images.filter(Boolean).length > 0
+      ? settings.aboutUs.images.filter(Boolean)
+      : [
+          settings?.aboutUs?.image ||
+            'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1000',
+        ];
 
   return (
     <SmoothScroll>
@@ -82,22 +89,13 @@ export default function AboutClient() {
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
 
           {/* Section 01: Dynamic Brand Story & Image (Unique layout for /about page) */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white p-6 sm:p-10 rounded-3xl border border-[#EFE9DD] shadow-xs">
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden border border-[#EFE9DD] shadow-md">
-                <OptimizedImage
-                  maxWidth={1080}
-                  sizes="(min-width: 1024px) 500px, 100vw"
-                  src={
-                    settings?.aboutUs?.image ||
-                    'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1000'
-                  }
-                  alt={settings?.aboutUs?.title || 'Labdhi Herbs Ayurvedic Formulations'}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-[280px] sm:h-[360px] object-cover"
-                />
-              </div>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start bg-white p-6 sm:p-10 rounded-3xl border border-[#EFE9DD] shadow-xs">
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <AboutGallery
+                images={aboutImages}
+                alt={settings?.aboutUs?.title || 'Labdhi Herbs Ayurvedic Formulations'}
+                badgeTitle={settings?.aboutUs?.badgeTitle || 'Surat Heritage'}
+              />
             </div>
 
             <div className="lg:col-span-7 space-y-4">

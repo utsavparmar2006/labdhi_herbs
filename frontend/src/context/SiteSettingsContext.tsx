@@ -41,6 +41,8 @@ export interface AboutUsData {
   subtitle?: string;
   description?: string;
   image?: string;
+  /** Up to 4 photos for the /about page collage; `image` mirrors the first one. */
+  images?: string[];
   badgeTitle?: string;
   badgeText?: string;
   highlights?: string[];

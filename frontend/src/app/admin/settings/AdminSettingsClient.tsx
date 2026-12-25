@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import AdminSidebar from '../components/AdminSidebar';
 import AdminHeader from '../components/AdminHeader';
 import RichEditor from '../components/RichEditor';
-import ImageFolderPicker from '../components/ImageFolderPicker';
+import MultiImageFolderPicker from '../components/MultiImageFolderPicker';
 import { resolveMediaUrl } from '../../../utils/media';
 import {
   Settings,
@@ -87,6 +87,7 @@ interface SiteSettings {
     subtitle: string;
     description: string;
     image: string;
+    images: string[];
     badgeTitle: string;
     badgeText: string;
     highlights: string[];
@@ -759,6 +760,7 @@ export default function AdminSettingsClient() {
         'We carefully source wild Jatamansi, Saffron, raw sandalwood, and fresh neem leaves to craft skin face packs, hair restoration oils, and joint-relieving remedies. Every formulation is free from artificial preservatives, harsh parabens, synthetic dyes & added chemicals.',
       image:
         'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1000',
+      images: [],
       badgeTitle: 'Surat Heritage',
       badgeText: 'Formulated at Surat, Gujarat with authentic Ayurvedic processes.',
       highlights: [
@@ -3150,14 +3152,26 @@ export default function AdminSettingsClient() {
                   />
                 </FormField>
 
-                <ImageFolderPicker
-                  label="About Us Showcase Photo"
-                  value={settings.aboutUs.image || ''}
-                  onChange={(url: string) =>
-                    setField('aboutUs', { ...settings.aboutUs, image: url })
+                <MultiImageFolderPicker
+                  label="About Us Photo Collage (up to 4)"
+                  helperText="The first photo is also used in the Homepage About section. Add 1–4 photos; the About page collage adapts to how many you add."
+                  images={
+                    settings.aboutUs.images && settings.aboutUs.images.length > 0
+                      ? settings.aboutUs.images
+                      : settings.aboutUs.image
+                        ? [settings.aboutUs.image]
+                        : []
                   }
-                  aspectRatio="landscape"
-                  recommendedDimensions="1000 × 800 px"
+                  onChange={(images: string[]) =>
+                    setField('aboutUs', {
+                      ...settings.aboutUs,
+                      images,
+                      image: images[0] || '',
+                    })
+                  }
+                  maxImages={4}
+                  aspectRatio="any"
+                  recommendedDimensions="1000 × 1200 px (portrait works best)"
                 />
 
                 {/* 4 Highlights */}

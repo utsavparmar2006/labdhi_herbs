@@ -24,6 +24,7 @@ export interface ISiteSettings extends Document {
     subtitle?: string;
     description?: string;
     image?: string;
+    images?: string[];
     badgeTitle?: string;
     badgeText?: string;
     highlights?: string[];
@@ -211,6 +212,10 @@ const SiteSettingsSchema: Schema = new Schema(
         type: String,
         default:
           'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1000',
+      },
+      images: {
+        type: [String],
+        default: [],
       },
       badgeTitle: {
         type: String,
