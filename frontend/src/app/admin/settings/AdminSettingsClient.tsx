@@ -111,6 +111,8 @@ interface SiteSettings {
   supportEmail: string;
   supportPhone: string;
   whatsappNumber: string;
+  footerSocialTitle?: string;
+  footerSocialDescription?: string;
   address: string;
   city: string;
   state: string;
@@ -497,12 +499,14 @@ function ImageUpload({
 function TabItem({
   id,
   label,
+  hint,
   icon: Icon,
   active,
   onClick,
 }: {
   id: ActiveTab;
   label: string;
+  hint?: string;
   icon: React.ElementType;
   active: boolean;
   onClick: (id: ActiveTab) => void;
@@ -517,7 +521,18 @@ function TabItem({
       }`}
     >
       <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#D4A373]' : 'text-slate-400'}`} />
-      <span>{label}</span>
+      <span className="flex-1 min-w-0">
+        <span className="block truncate leading-tight">{label}</span>
+        {hint && (
+          <span
+            className={`block truncate text-[10px] font-normal mt-0.5 ${
+              active ? 'text-emerald-100/80' : 'text-slate-400'
+            }`}
+          >
+            {hint}
+          </span>
+        )}
+      </span>
     </button>
   );
 }
@@ -789,6 +804,9 @@ export default function AdminSettingsClient() {
     supportEmail: 'support@labdhiherbs.com',
     supportPhone: '',
     whatsappNumber: '',
+    footerSocialTitle: 'Follow Our Journey',
+    footerSocialDescription:
+      'Connect with us for daily botanical wellness insights, customer transformations, and herbal remedies.',
     address: '',
     city: 'Surat',
     state: 'Gujarat',
@@ -1049,7 +1067,13 @@ export default function AdminSettingsClient() {
     [showToast]
   );
 
-  const saveProfile = () => save('profile', settings.profile);
+  const saveProfile = () =>
+    save('profile', {
+      ...settings.profile,
+      whatsappNumber: settings.whatsappNumber,
+      footerSocialTitle: settings.footerSocialTitle,
+      footerSocialDescription: settings.footerSocialDescription,
+    });
 
   const handlePasswordChange = async () => {
     setPasswordMsg(null);
@@ -1167,6 +1191,8 @@ export default function AdminSettingsClient() {
       supportEmail: settings.supportEmail,
       supportPhone: settings.supportPhone,
       whatsappNumber: settings.whatsappNumber,
+      footerSocialTitle: settings.footerSocialTitle,
+      footerSocialDescription: settings.footerSocialDescription,
       address: settings.address,
       city: settings.city,
       state: settings.state,
@@ -1450,22 +1476,22 @@ export default function AdminSettingsClient() {
     site: saveSite,
   };
 
-  // Sidebar tabs config
-  const tabs: { id: ActiveTab; label: string; icon: React.ElementType }[] = [
-    { id: 'profile', label: 'Profile', icon: User },
-    { id: 'deliveryCharges', label: 'Delivery Charges (India)', icon: Truck },
-    { id: 'international', label: 'Global Currencies & Shipping', icon: Globe },
-    { id: 'pageHeaders', label: 'Page Banners & Headers', icon: Layout },
-    { id: 'about', label: 'About Us', icon: Info },
-    { id: 'terms', label: 'Terms & Conditions', icon: FileText },
-    { id: 'privacy', label: 'Privacy Policy', icon: Shield },
-    { id: 'refund', label: 'Refund Policy', icon: RotateCcw },
-    { id: 'shipping', label: 'Shipping Policy (Text)', icon: FileText },
-    { id: 'faq', label: 'FAQ', icon: HelpCircle },
-    { id: 'copyright', label: 'Copyrights', icon: Copyright },
-    { id: 'logo', label: 'Logo', icon: Star },
-    { id: 'banners', label: 'Banners', icon: ImageIcon },
-    { id: 'site', label: 'Site Setting', icon: Globe },
+  // Sidebar tabs config (with clear "where this appears on your website" hints)
+  const tabs: { id: ActiveTab; label: string; hint: string; icon: React.ElementType }[] = [
+    { id: 'profile', label: 'Profile & Footer Contact', hint: 'Footer left & right columns, phone, email, WhatsApp', icon: User },
+    { id: 'deliveryCharges', label: 'Delivery Charges (India)', hint: 'Checkout shipping fees & free shipping rule', icon: Truck },
+    { id: 'international', label: 'Global Currencies & Shipping', hint: 'Currency switcher & international rates', icon: Globe },
+    { id: 'pageHeaders', label: 'Page Banners & Headers', hint: 'Top title banner on Shop, About, Blog & Stories', icon: Layout },
+    { id: 'about', label: 'About Us', hint: 'Homepage About section & /about page collage', icon: Info },
+    { id: 'terms', label: 'Terms & Conditions', hint: 'Footer → Terms of Service (/terms)', icon: FileText },
+    { id: 'privacy', label: 'Privacy Policy', hint: 'Footer → Privacy Policy (/privacy)', icon: Shield },
+    { id: 'refund', label: 'Refund Policy', hint: 'Footer → Refund Policy (/refund)', icon: RotateCcw },
+    { id: 'shipping', label: 'Shipping Policy (Text)', hint: 'Footer → Shipping Policy (/shipping)', icon: FileText },
+    { id: 'faq', label: 'FAQ', hint: 'Footer → Help & FAQ (/faq)', icon: HelpCircle },
+    { id: 'copyright', label: 'Copyrights', hint: 'Footer bottom bar copyright line', icon: Copyright },
+    { id: 'logo', label: 'Logo', hint: 'Website Header & Footer logo', icon: Star },
+    { id: 'banners', label: 'Banners', hint: 'Homepage promotional banner slider', icon: ImageIcon },
+    { id: 'site', label: 'Site Setting', hint: 'Store name, phone, email, WhatsApp, GST & SEO', icon: Globe },
   ];
 
   // ── Render tab content ───────────────────────────────────────────────────────
@@ -1519,23 +1545,41 @@ export default function AdminSettingsClient() {
                     />
                   </FormField>
 
-                  <div className="p-3.5 rounded-xl border border-[#EFE9DD] bg-[#F8F6F0] flex items-center justify-between">
-                    <div>
-                      <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">System Support Email</p>
-                      <p className="text-xs font-bold text-[#1F3A2E] mt-0.5">Support@labdhiherbs.com</p>
-                      <p className="text-[10px] text-slate-400 mt-0.5">Managed in code / server environment</p>
-                    </div>
-                    <span className="px-2 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">Protected</span>
-                  </div>
+                  <FormField label="Support Email (Header & Footer Left)">
+                    <input
+                      type="email"
+                      value={settings.profile.adminEmail || settings.supportEmail || ''}
+                      onChange={(e) => {
+                        setProfileField('adminEmail', e.target.value);
+                        setField('supportEmail', e.target.value);
+                      }}
+                      className={inputCls}
+                      placeholder="e.g. support@labdhiherbs.com"
+                    />
+                  </FormField>
 
-                  <div className="p-3.5 rounded-xl border border-[#EFE9DD] bg-[#F8F6F0] flex items-center justify-between">
-                    <div>
-                      <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Official Helpline Phone</p>
-                      <p className="text-xs font-bold text-[#1F3A2E] mt-0.5">+91 93283 49328</p>
-                      <p className="text-[10px] text-slate-400 mt-0.5">Managed in code / server environment</p>
-                    </div>
-                    <span className="px-2 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">Protected</span>
-                  </div>
+                  <FormField label="Helpline Phone (Header & Footer Left)">
+                    <input
+                      type="text"
+                      value={settings.profile.adminPhone || settings.supportPhone || ''}
+                      onChange={(e) => {
+                        setProfileField('adminPhone', e.target.value);
+                        setField('supportPhone', e.target.value);
+                      }}
+                      className={inputCls}
+                      placeholder="e.g. +91 9328 34 9328"
+                    />
+                  </FormField>
+
+                  <FormField label="WhatsApp Help Number (Footer Right Button)">
+                    <input
+                      type="text"
+                      value={settings.whatsappNumber || ''}
+                      onChange={(e) => setField('whatsappNumber', e.target.value)}
+                      className={inputCls}
+                      placeholder="e.g. 9512446258"
+                    />
+                  </FormField>
 
                   <FormField label="City">
                     <input
@@ -1603,12 +1647,44 @@ export default function AdminSettingsClient() {
               </div>
             </SettingsCard>
 
-            {/* ── 2. Social Media & Share Links (Matching Old Site's Share Section) ── */}
-            <SettingsCard title="Social Media Links (Share)" icon={Globe}>
+            {/* ── 2. Social Media & Footer Right Column ("Follow Our Journey") ── */}
+            <SettingsCard title="Footer Right Column & Social Media Links" icon={Globe}>
               <div className="space-y-4">
                 <p className="text-xs text-slate-500">
-                  These social media links appear in the website footer and contact sections across the site.
+                  Updates the right-hand column of the website footer (heading, short message, social icons, and WhatsApp button).
                 </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <FormField label="Section Heading (Footer Right)">
+                    <input
+                      type="text"
+                      value={settings.footerSocialTitle ?? 'Follow Our Journey'}
+                      onChange={(e) => setField('footerSocialTitle', e.target.value)}
+                      className={inputCls}
+                      placeholder="Follow Our Journey"
+                    />
+                  </FormField>
+                  <FormField label="WhatsApp Help Number (Footer Right)">
+                    <input
+                      type="text"
+                      value={settings.whatsappNumber || ''}
+                      onChange={(e) => setField('whatsappNumber', e.target.value)}
+                      className={inputCls}
+                      placeholder="e.g. 9512446258"
+                    />
+                  </FormField>
+                </div>
+                <FormField label="Section Description (Footer Right)">
+                  <textarea
+                    rows={2}
+                    value={
+                      settings.footerSocialDescription ??
+                      'Connect with us for daily botanical wellness insights, customer transformations, and herbal remedies.'
+                    }
+                    onChange={(e) => setField('footerSocialDescription', e.target.value)}
+                    className={textareaCls}
+                    placeholder="Connect with us for daily botanical wellness insights..."
+                  />
+                </FormField>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <FormField label="Facebook Link">
@@ -3761,23 +3837,41 @@ export default function AdminSettingsClient() {
                   <FormField label="Tagline">
                     <input type="text" value={settings.siteTagline} onChange={(e) => setField('siteTagline', e.target.value)} className={inputCls} placeholder="Pure Ayurvedic Formulations..." />
                   </FormField>
-                  <div className="p-3.5 rounded-xl border border-[#EFE9DD] bg-[#F8F6F0] flex items-center justify-between">
-                    <div>
-                      <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Store Support Email</p>
-                      <p className="text-xs font-bold text-[#1F3A2E] mt-0.5">Support@labdhiherbs.com</p>
-                      <p className="text-[10px] text-slate-400 mt-0.5">Configured securely at server environment</p>
-                    </div>
-                    <span className="px-2 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">Protected</span>
-                  </div>
+                  <FormField label="Store Support Email (Header & Footer)">
+                    <input
+                      type="email"
+                      value={settings.supportEmail || ''}
+                      onChange={(e) => {
+                        setField('supportEmail', e.target.value);
+                        setProfileField('adminEmail', e.target.value);
+                      }}
+                      className={inputCls}
+                      placeholder="support@labdhiherbs.com"
+                    />
+                  </FormField>
 
-                  <div className="p-3.5 rounded-xl border border-[#EFE9DD] bg-[#F8F6F0] flex items-center justify-between">
-                    <div>
-                      <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Customer Care &amp; WhatsApp</p>
-                      <p className="text-xs font-bold text-[#1F3A2E] mt-0.5">+91 93283 49328</p>
-                      <p className="text-[10px] text-slate-400 mt-0.5">Configured securely at server environment</p>
-                    </div>
-                    <span className="px-2 py-1 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">Protected</span>
-                  </div>
+                  <FormField label="Customer Care Phone (Header & Footer)">
+                    <input
+                      type="text"
+                      value={settings.supportPhone || ''}
+                      onChange={(e) => {
+                        setField('supportPhone', e.target.value);
+                        setProfileField('adminPhone', e.target.value);
+                      }}
+                      className={inputCls}
+                      placeholder="+91 9328 34 9328"
+                    />
+                  </FormField>
+
+                  <FormField label="WhatsApp Help Number (Footer Button)">
+                    <input
+                      type="text"
+                      value={settings.whatsappNumber || ''}
+                      onChange={(e) => setField('whatsappNumber', e.target.value)}
+                      className={inputCls}
+                      placeholder="9512446258"
+                    />
+                  </FormField>
                 </div>
               </div>
             </SettingsCard>
@@ -3907,6 +4001,7 @@ export default function AdminSettingsClient() {
                       key={tab.id}
                       id={tab.id}
                       label={tab.label}
+                      hint={tab.hint}
                       icon={tab.icon}
                       active={activeTab === tab.id}
                       onClick={setActiveTab}

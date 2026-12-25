@@ -81,6 +81,15 @@ export const updateProfile = async (req: Request, res: Response) => {
     if (profileData.footerDescription !== undefined) {
       updateObj.footerDescription = profileData.footerDescription;
     }
+    if (profileData.whatsappNumber !== undefined) {
+      updateObj.whatsappNumber = profileData.whatsappNumber;
+    }
+    if (profileData.footerSocialTitle !== undefined) {
+      updateObj.footerSocialTitle = profileData.footerSocialTitle;
+    }
+    if (profileData.footerSocialDescription !== undefined) {
+      updateObj.footerSocialDescription = profileData.footerSocialDescription;
+    }
     if (profileData.facebook || profileData.instagram || profileData.youtube || profileData.twitter) {
       updateObj.social = {
         facebook: profileData.facebook || '',
@@ -240,11 +249,15 @@ export const updateGeneralSettings = async (req: Request, res: Response) => {
       paymentMode,
       reviewManagementEnabled,
       blogManagementEnabled,
+      footerSocialTitle,
+      footerSocialDescription,
     } = req.body;
 
     const updateData: any = {
       siteName,
       siteTagline,
+      ...(footerSocialTitle !== undefined ? { footerSocialTitle } : {}),
+      ...(footerSocialDescription !== undefined ? { footerSocialDescription } : {}),
       supportEmail,
       supportPhone,
       whatsappNumber,

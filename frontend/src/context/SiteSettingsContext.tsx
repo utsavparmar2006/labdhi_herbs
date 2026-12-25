@@ -11,6 +11,8 @@ export interface AdminProfileData {
   state: string;
   city: string;
   footerDescription?: string;
+  footerSocialTitle?: string;
+  footerSocialDescription?: string;
   profileImage: string;
   facebook: string;
   instagram: string;
@@ -91,6 +93,8 @@ export interface SiteSettingsData {
   pincode: string;
   googleMapsLink: string;
   footerDescription?: string;
+  footerSocialTitle?: string;
+  footerSocialDescription?: string;
   social: {
     facebook: string;
     instagram: string;

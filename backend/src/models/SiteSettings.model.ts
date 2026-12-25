@@ -18,6 +18,8 @@ export interface ISiteSettings extends Document {
     twitter: string;
   };
   footerDescription?: string;
+  footerSocialTitle?: string;
+  footerSocialDescription?: string;
   // About Us
   aboutUs: {
     title?: string;
@@ -176,11 +178,20 @@ const SiteSettingsSchema: Schema = new Schema(
       country: { type: String, default: 'India' },
       state: { type: String, default: 'Gujarat' },
       city: { type: String, default: 'Surat' },
-      footerDescription: {
-        type: String,
-        default:
-          'Pure Ayurvedic medicines, face packs, hair oils, skincare lotions, and authentic herbal wellness handcrafted in Surat, Gujarat.',
-      },
+    footerDescription: {
+      type: String,
+      default:
+        'Pure Ayurvedic medicines, face packs, hair oils, skincare lotions, and authentic herbal wellness handcrafted in Surat, Gujarat.',
+    },
+    footerSocialTitle: {
+      type: String,
+      default: 'Follow Our Journey',
+    },
+    footerSocialDescription: {
+      type: String,
+      default:
+        'Connect with us for daily botanical wellness insights, customer transformations, and herbal remedies.',
+    },
       profileImage: { type: String, default: '' },
       facebook: {
         type: String,

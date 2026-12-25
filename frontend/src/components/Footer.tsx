@@ -199,6 +199,8 @@ export default function Footer() {
   const darkLogo = settings.logoDark || settings.logoLight;
 
   const footerDescription = profile.footerDescription || settings.footerDescription || `Pure Ayurvedic medicines, face packs, hair oils, skincare lotions, and authentic herbal wellness handcrafted in ${city}, ${state}.`;
+  const footerSocialTitle = settings.footerSocialTitle || 'Follow Our Journey';
+  const footerSocialDescription = settings.footerSocialDescription || 'Connect with us for daily botanical wellness insights, customer transformations, and herbal remedies.';
 
   return (
     <footer
@@ -502,10 +504,10 @@ export default function Footer() {
           {/* Column 4: Follow Us & Direct Assistance */}
           <div className="col-span-2 md:col-span-2 lg:col-span-1 space-y-3.5 pt-2 sm:pt-0">
             <h4 className="font-serif text-sm sm:text-base font-bold text-[#1F3A2E] tracking-wide border-b border-[#EFE9DD] pb-2 min-h-[28px] sm:min-h-[32px] flex items-end">
-              Follow Our Journey
+              {footerSocialTitle}
             </h4>
             <p className="text-xs text-slate-600 font-light leading-relaxed">
-              Connect with us for daily botanical wellness insights, customer transformations, and herbal remedies.
+              {footerSocialDescription}
             </p>
 
             <div className="flex items-center gap-2.5 pt-1 flex-wrap">
