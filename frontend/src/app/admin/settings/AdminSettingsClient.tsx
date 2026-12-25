@@ -1657,7 +1657,7 @@ export default function AdminSettingsClient() {
                   <FormField label="Section Heading (Footer Right)">
                     <input
                       type="text"
-                      value={settings.footerSocialTitle ?? 'Follow Our Journey'}
+                      value={settings.footerSocialTitle || 'Follow Our Journey'}
                       onChange={(e) => setField('footerSocialTitle', e.target.value)}
                       className={inputCls}
                       placeholder="Follow Our Journey"
@@ -1677,7 +1677,7 @@ export default function AdminSettingsClient() {
                   <textarea
                     rows={2}
                     value={
-                      settings.footerSocialDescription ??
+                      settings.footerSocialDescription ||
                       'Connect with us for daily botanical wellness insights, customer transformations, and herbal remedies.'
                     }
                     onChange={(e) => setField('footerSocialDescription', e.target.value)}

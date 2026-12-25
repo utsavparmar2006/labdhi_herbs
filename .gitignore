@@ -10,9 +10,6 @@ frontend/out/
 backend/dist/
 
 # Environment & credential files
-.env
-.env.local
-.env.production
 backend/.env
 frontend/.env.local
 *.csv
@@ -27,6 +24,6 @@ yarn-error.log*
 # OS / IDE
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/
 *.tsbuildinfo
+config.bat
